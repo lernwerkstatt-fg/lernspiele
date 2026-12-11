@@ -7,12 +7,27 @@
 //   text:        HTML über der Frage (Geschichte, Tabelle, Tipp)
 //   auswahl:     ["Ja", "Nein"] → Knöpfe statt Eingabefeld
 //   erklaerung:  wird bei falscher Antwort gezeigt; dann geht es erst mit «Weiter» weiter
+//
+// Optional bei startQuiz: zurueck: Funktion (z. B. zeigeMenue). Dann führt der
+// Zurück-Knopf zur Stufenauswahl, sonst zur Übersicht.
 
-function startQuiz({ titel, runden = 10, neueAufgabe }) {
+function startQuiz({ titel, runden = 10, neueAufgabe, zurueck }) {
   const app = document.getElementById("app");
   let runde = 0;
   let punkte = 0;
   let aufgabe;
+  let timer;
+
+  // Zurück-Knopf oben links, jederzeit sichtbar
+  function zurueckKnopf() {
+    return zurueck
+      ? `<button type="button" class="zurueck" id="zurueck">← Zurück zu den Stufen</button>`
+      : `<a class="zurueck" href="../../index.html">← Zurück zur Übersicht</a>`;
+  }
+  function verbindeZurueck() {
+    const k = document.getElementById("zurueck");
+    if (k) k.addEventListener("click", () => { clearTimeout(timer); zurueck(); });
+  }
 
   function zeigeAufgabe() {
     if (runde >= runden) return zeigeEnde();
@@ -27,6 +42,7 @@ function startQuiz({ titel, runden = 10, neueAufgabe }) {
           <button type="submit">Prüfen</button>
         </form>`;
     app.innerHTML = `
+      ${zurueckKnopf()}
       <h1>${titel}</h1>
       <p class="fortschritt">Aufgabe ${runde + 1} von ${runden} · ⭐ ${punkte}</p>
       ${aufgabe.text ? `<div class="kontext">${aufgabe.text}</div>` : ""}
@@ -34,6 +50,7 @@ function startQuiz({ titel, runden = 10, neueAufgabe }) {
       ${eingabe}
       <p id="rueckmeldung" class="rueckmeldung" aria-live="polite"></p>
       <div id="erklaerung" class="erklaerung" aria-live="polite"></div>`;
+    verbindeZurueck();
     if (aufgabe.auswahl) {
       app.querySelectorAll(".wahl").forEach((b) =>
         b.addEventListener("click", () => pruefe(b.dataset.wert))
@@ -70,7 +87,7 @@ function startQuiz({ titel, runden = 10, neueAufgabe }) {
       weiter.addEventListener("click", zeigeAufgabe);
       weiter.focus();
     } else {
-      setTimeout(zeigeAufgabe, 1400);
+      timer = setTimeout(zeigeAufgabe, 1400);
     }
   }
 
@@ -79,7 +96,9 @@ function startQuiz({ titel, runden = 10, neueAufgabe }) {
       <h1>Geschafft! 🌟</h1>
       <p class="frage">${punkte} von ${runden} richtig</p>
       <button onclick="location.reload()">Nochmal spielen</button>
+      ${zurueck ? `<button type="button" id="zurueck">Andere Stufe wählen</button>` : ""}
       <p><a href="../../index.html">Zurück zur Übersicht</a></p>`;
+    verbindeZurueck();
   }
 
   zeigeAufgabe();

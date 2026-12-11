@@ -247,7 +247,7 @@
       app.querySelectorAll(".stufe").forEach((btn) =>
         btn.addEventListener("click", () => {
           const s = stufen[btn.dataset.i];
-          startQuiz({ titel: s.name, runden: 8, neueAufgabe: mischer(s.typen) });
+          startQuiz({ titel: s.name, runden: 8, neueAufgabe: mischer(s.typen), zurueck: zeigeMenue });
         })
       );
     }

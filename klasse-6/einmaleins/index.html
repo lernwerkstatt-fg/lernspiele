@@ -86,7 +86,7 @@
       app.querySelectorAll(".stufe").forEach((btn) =>
         btn.addEventListener("click", () => {
           const s = stufen[btn.dataset.i];
-          startQuiz({ titel: s.name, neueAufgabe: s.neueAufgabe });
+          startQuiz({ titel: s.name, neueAufgabe: s.neueAufgabe, zurueck: zeigeMenue });
         })
       );
     }
