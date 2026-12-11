@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brüche kürzen</title>
+  <link rel="stylesheet" href="../../shared/style.css">
+</head>
+<body>
+  <main id="app"></main>
+  <script src="../../shared/quiz.js"></script>
+  <script>
+    // Bruch vollständig kürzen, Antwort als z.B. 3/4
+    const ggt = (a, b) => (b ? ggt(b, a % b) : a);
+    startQuiz({
+      titel: "Brüche kürzen",
+      neueAufgabe() {
+        let z, n;
+        do { z = zufall(1, 9); n = zufall(z + 1, 12); } while (ggt(z, n) !== 1);
+        const f = zufall(2, 6);
+        return { frage: `${z * f}/${n * f} kürzen`, antwort: `${z}/${n}` };
+      }
+    });
+  </script>
+</body>
+</html>

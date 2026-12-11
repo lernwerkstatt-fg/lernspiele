@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rechnen bis 20</title>
+  <link rel="stylesheet" href="../../shared/style.css">
+</head>
+<body>
+  <main id="app"></main>
+  <script src="../../shared/quiz.js"></script>
+  <script>
+    // Plus und Minus im Zahlenraum bis 20, ohne negative Ergebnisse
+    startQuiz({
+      titel: "Rechnen bis 20",
+      neueAufgabe() {
+        if (Math.random() < 0.5) {
+          const a = zufall(1, 19), b = zufall(1, 20 - a);
+          return { frage: `${a} + ${b}`, antwort: a + b };
+        }
+        const a = zufall(2, 20), b = zufall(1, a);
+        return { frage: `${a} − ${b}`, antwort: a - b };
+      }
+    });
+  </script>
+</body>
+</html>

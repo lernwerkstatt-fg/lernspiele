@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Einmaleins-Training</title>
+  <link rel="stylesheet" href="../../shared/style.css">
+</head>
+<body>
+  <main id="app"></main>
+  <script src="../../shared/quiz.js"></script>
+  <script>
+    // Einmaleins-Training für die 6. Klasse: sechs Stufen, vom Auffrischen bis zum grossen Einmaleins.
+    // Jede Stufe liefert eine neueAufgabe()-Funktion für die gemeinsame Engine (shared/quiz.js).
+    const z = zufall;
+    const stufen = [
+      {
+        name: "Auffrischen",
+        info: "Kleines Einmaleins gemischt, z. B. 6 · 7",
+        neueAufgabe() {
+          const a = z(2, 10), b = z(2, 10);
+          return { frage: `${a} · ${b}`, antwort: a * b };
+        }
+      },
+      {
+        name: "Knacknüsse",
+        info: "Nur die schwierigen Reihen 6, 7, 8 und 9",
+        neueAufgabe() {
+          const a = [6, 7, 8, 9][z(0, 3)], b = z(3, 10);
+          return Math.random() < 0.5
+            ? { frage: `${a} · ${b}`, antwort: a * b }
+            : { frage: `${b} · ${a}`, antwort: a * b };
+        }
+      },
+      {
+        name: "Lücken füllen",
+        info: "Welche Zahl fehlt? z. B. 7 · ? = 56",
+        neueAufgabe() {
+          const a = z(2, 10), b = z(2, 10);
+          return Math.random() < 0.5
+            ? { frage: `${a} · ? = ${a * b}`, antwort: b }
+            : { frage: `? · ${b} = ${a * b}`, antwort: a };
+        }
+      },
+      {
+        name: "Geteilt",
+        info: "Umkehraufgaben, z. B. 56 : 7",
+        neueAufgabe() {
+          const a = z(2, 10), b = z(2, 10);
+          return { frage: `${a * b} : ${a}`, antwort: b };
+        }
+      },
+      {
+        name: "Mit Zehnern",
+        info: "z. B. 40 · 7, 6 · 800 oder 420 : 6",
+        neueAufgabe() {
+          const a = z(2, 9), b = z(2, 9), f = [10, 100][z(0, 1)];
+          const art = z(1, 3);
+          if (art === 1) return { frage: `${a * f} · ${b}`, antwort: a * f * b };
+          if (art === 2) return { frage: `${a} · ${b * f}`, antwort: a * b * f };
+          return { frage: `${a * b * f} : ${a}`, antwort: b * f };
+        }
+      },
+      {
+        name: "Grosses Einmaleins",
+        info: "Für Profis: 11 bis 20 mal 2 bis 9, z. B. 14 · 6",
+        neueAufgabe() {
+          const a = z(11, 20), b = z(2, 9);
+          return { frage: `${a} · ${b}`, antwort: a * b };
+        }
+      }
+    ];
+
+    function zeigeMenue() {
+      const app = document.getElementById("app");
+      app.innerHTML = `
+        <h1>Einmaleins-Training ✖️</h1>
+        <p>Wähle deine Stufe. Jede Runde hat 10 Aufgaben.</p>
+        <div class="karten">
+          ${stufen.map((s, i) => `
+            <button class="karte stufe" data-i="${i}">
+              <strong>${i + 1}. ${s.name}</strong>${s.info}
+            </button>`).join("")}
+        </div>
+        <p><a href="../../index.html">Zurück zur Übersicht</a></p>`;
+      app.querySelectorAll(".stufe").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          const s = stufen[btn.dataset.i];
+          startQuiz({ titel: s.name, neueAufgabe: s.neueAufgabe });
+        })
+      );
+    }
+
+    zeigeMenue();
+  </script>
+  <style>
+    .stufe { margin: 0; text-align: center; cursor: pointer; font-family: inherit; }
+    .stufe:hover, .stufe:focus { outline: 3px solid #3a7bd5; }
+  </style>
+</body>
+</html>
