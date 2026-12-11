@@ -9,13 +9,17 @@
 <body>
   <main id="app"></main>
   <script src="../../shared/quiz.js"></script>
+  <script src="../../shared/bilder.js"></script>
   <script>
     // Kleines Einmaleins, gemischt
+    // Bildhilfe: a Reihen mit je b Punkten
+    const malBild = (a, b) => punktefeld(a, b) +
+      `<p class="bild-text">${a} Reihen mit je ${b} Punkten. Tipp: Zähle in ${b}er-Schritten.</p>`;
     startQuiz({
       titel: "Einmaleins",
       neueAufgabe() {
         const a = zufall(2, 10), b = zufall(2, 10);
-        return { frage: `${a} · ${b}`, antwort: a * b };
+        return { frage: `${a} · ${b}`, antwort: a * b, hilfe: malBild(a, b) };
       }
     });
   </script>

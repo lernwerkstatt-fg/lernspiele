@@ -9,6 +9,7 @@
 <body>
   <main id="app"></main>
   <script src="../../shared/quiz.js"></script>
+  <script src="../../shared/bilder.js"></script>
   <script>
     // Proportionalität für die 6. Klasse: fehlende Wertepaare in Wertetabellen ergänzen.
     // Drei Stufen wie im Arbeitsblatt «Proportionalität – vereinfachte Lernaufgaben».
@@ -57,6 +58,12 @@
     const pfeil = (k, x) => `${x} ${k.eo(x)} → ? ${k.eu}`;
     const tipp = (t) => `<p class="tipp">💡 ${t}</p>`;
 
+    // Bildhilfen: Balkenbild aus shared/bilder.js. Jedes Kästchen ist gleich viel (z. B. 1 h).
+    const zeile = (links, n, farbe, text, rechts, frage = false) =>
+      ({ links, teile: kaestchen(n, farbe, text), rechts, frage });
+    const bt = (t) => `<p class="bild-text">${t}</p>`;
+    const anz = (k, n) => `${n} ${k.eo(n)}`;
+
     // ---------- Stufe 1 – mit Hilfe ----------
     function plusSchritt() {
       const k = wahl([fuss, velo, wasser, aepfel]), v = wahl(k.v), x = z(3, 5);
@@ -66,7 +73,9 @@
         text: `<p>${k.satz(1, v)}</p>${tabelle(k, oben, unten)}<p>${k.frage(x)}</p>` +
           tipp(`Bei jedem Schritt kommen <b>+ ${v} ${k.eu}</b> dazu.`),
         frage: pfeil(k, x), antwort: x * v,
-        erklaerung: `${x - 1} ${k.eo(x - 1)} → ${(x - 1) * v} ${k.eu}. Noch ${v} dazu: ${(x - 1) * v} + ${v} = ${x * v} ${k.eu}.`
+        erklaerung: `${x - 1} ${k.eo(x - 1)} → ${(x - 1) * v} ${k.eu}. Noch ${v} dazu: ${(x - 1) * v} + ${v} = ${x * v} ${k.eu}.`,
+        hilfe: balken([zeile(anz(k, 1), 1, BLAU, v, `= ${v} ${k.eu}`), zeile(anz(k, x), x, BLAU, v, `= ? ${k.eu}`, true)]) +
+          bt(`Jedes Kästchen ist ${anz(k, 1)} und ${v} ${k.eu}. Zähle ${x}-mal ${v}.`)
       };
     }
     function verdoppeln() {
@@ -78,7 +87,11 @@
         text: `<p>${k.satz(1, v)}</p>${tabelle(k, oben, unten)}<p>${k.frage(x)}</p>` +
           tipp(`Von Feld zu Feld: oben <b>· 2</b>, unten auch <b>· 2</b>.`),
         frage: pfeil(k, x), antwort: x * v,
-        erklaerung: `${x / 2} ${k.eo(x / 2)} → ${(x / 2) * v} ${k.eu}. Mal 2: ${(x / 2) * v} · 2 = ${x * v} ${k.eu}.`
+        erklaerung: `${x / 2} ${k.eo(x / 2)} → ${(x / 2) * v} ${k.eu}. Mal 2: ${(x / 2) * v} · 2 = ${x * v} ${k.eu}.`,
+        hilfe: balken([
+          zeile(anz(k, x / 2), x / 2, BLAU, v, `= ${(x / 2) * v} ${k.eu}`),
+          { links: anz(k, x), teile: [...kaestchen(x / 2, BLAU, v), ...kaestchen(x / 2, GRUEN, v)], rechts: `= ? ${k.eu}`, frage: true }
+        ]) + bt(`Doppelt so viele Kästchen → doppelt so viel.`)
       };
     }
     function halbDoppelt() {
@@ -92,7 +105,9 @@
           `<p>Wie weit fährt Mia in ${x} min?</p>` +
           tipp(`60 min <b>${op}</b> = ${x} min. Also auch ${b} km <b>${op}</b>.`),
         frage: pfeil(k, x), antwort,
-        erklaerung: `60 min ${op} = ${x} min. Also ${b} km ${op} = ${antwort} km.`
+        erklaerung: `60 min ${op} = ${x} min. Also ${b} km ${op} = ${antwort} km.`,
+        hilfe: balken([zeile("60 min", 2, BLAU, "30 min", `= ${b} km`), zeile(`${x} min`, x / 30, GRUEN, "30 min", "= ? km", true)]) +
+          bt(`Jedes Kästchen ist 30 min. ${halb ? "Halb so viele" : "Doppelt so viele"} Kästchen → ${halb ? "halb so weit" : "doppelt so weit"}.`)
       };
     }
 
@@ -103,7 +118,9 @@
         text: `<p>${k.satz(n, n * v)}</p>${tabelle(k, [1, n], ["?", n * v])}<p>${k.frage(1)}</p>` +
           tipp(`Oben <b>: ${n}</b>, unten auch <b>: ${n}</b>.`),
         frage: pfeil(k, 1), antwort: v,
-        erklaerung: `${n} ${k.eo(n)} : ${n} = 1 ${k.eo(1)}. Also ${n * v} ${k.eu} : ${n} = ${v} ${k.eu}.`
+        erklaerung: `${n} ${k.eo(n)} : ${n} = 1 ${k.eo(1)}. Also ${n * v} ${k.eu} : ${n} = ${v} ${k.eu}.`,
+        hilfe: balken([zeile(anz(k, n), n, BLAU, anz(k, 1), `= ${n * v} ${k.eu}`), zeile(anz(k, 1), 1, GRUEN, anz(k, 1), `= ? ${k.eu}`, true)]) +
+          bt(`${n} gleiche Kästchen sind zusammen ${n * v} ${k.eu}. Wie viel ist <b>ein</b> Kästchen?`)
       };
     }
     function ueberEins() {
@@ -113,7 +130,12 @@
         text: `<p>${k.satz(n, n * v)}</p>${tabelle(k, [1, n, x], [null, n * v, "?"])}<p>${k.frage(x)}</p>` +
           tipp(`Rechne zuerst aus, wie viel es für <b>1</b> ist.`),
         frage: pfeil(k, x), antwort: x * v,
-        erklaerung: `Zuerst 1 ${k.eo(1)}: ${n * v} : ${n} = ${v} ${k.eu}. Dann ${x} · ${v} = ${x * v} ${k.eu}.`
+        erklaerung: `Zuerst 1 ${k.eo(1)}: ${n * v} : ${n} = ${v} ${k.eu}. Dann ${x} · ${v} = ${x * v} ${k.eu}.`,
+        hilfe: balken([
+          zeile(anz(k, n), n, BLAU, anz(k, 1), `= ${n * v} ${k.eu}`),
+          zeile(anz(k, 1), 1, LEER, anz(k, 1), `= ? ${k.eu}`),
+          zeile(anz(k, x), x, GRUEN, anz(k, 1), `= ? ${k.eu}`, true)
+        ]) + bt(`1. Wie viel ist ein Kästchen? 2. Dann ${x}-mal so viel.`)
       };
     }
     function plusRegel() {
@@ -124,7 +146,12 @@
           tabelle(k, [a, b, a + b], [a * v, b * v, "?"]) + `<p>${k.frage(a + b)}</p>` +
           tipp(`Plus-Regel: ${a} + ${b} = ${a + b}. Rechne unten auch plus.`),
         frage: pfeil(k, a + b), antwort: (a + b) * v,
-        erklaerung: `${a} + ${b} = ${a + b}. Also ${a * v} + ${b * v} = ${(a + b) * v} ${k.eu}.`
+        erklaerung: `${a} + ${b} = ${a + b}. Also ${a * v} + ${b * v} = ${(a + b) * v} ${k.eu}.`,
+        hilfe: balken([
+          zeile(anz(k, a), a, BLAU, "", `= ${a * v} ${k.eu}`),
+          zeile(anz(k, b), b, GRUEN, "", `= ${b * v} ${k.eu}`),
+          { links: anz(k, a + b), teile: [...kaestchen(a, BLAU), ...kaestchen(b, GRUEN)], rechts: `= ? ${k.eu}`, frage: true }
+        ]) + bt(`Der unterste Balken ist <span class="f-blau">blau</span> + grün zusammen.`)
       };
     }
     function proportionalOderNicht() {
@@ -151,7 +178,12 @@
         frage: "Ist die Tabelle proportional?", auswahl: ["Ja", "Nein"], antwort: ja ? "Ja" : "Nein",
         erklaerung: ja
           ? `${unten[0]} · 2 = ${unten[1]}. Unten auch · 2, also proportional.`
-          : `${unten[0]} · 2 = ${unten[0] * 2}, aber in der Tabelle steht ${unten[1]}. Wegen dem Grundpreis ist es nicht proportional.`
+          : `${unten[0]} · 2 = ${unten[0] * 2}, aber in der Tabelle steht ${unten[1]}. Wegen dem Grundpreis ist es nicht proportional.`,
+        hilfe: balken([
+          { links: "bei 1", teile: [{ l: unten[0], farbe: BLAU }], rechts: `${unten[0]}` },
+          { links: "1 doppelt", teile: [{ l: unten[0], farbe: BLAU }, { l: unten[0], farbe: BLAU }], rechts: `${unten[0] * 2}` },
+          { links: "bei 2", teile: [{ l: unten[1], farbe: GRUEN }], rechts: `${unten[1]}` }
+        ]) + bt(`Sind die zwei unteren Balken gleich lang? Dann ist es proportional.`)
       };
     }
 
@@ -167,7 +199,13 @@
           tabelle(k, oben, oben.map((o) => (o === n ? n * v : o === x ? "?" : null))) +
           `<p>Wie weit fährt der Zug in ${x} h?</p>`,
         frage: pfeil(k, x), antwort: x * v,
-        erklaerung: `Zuerst 1 h: ${n * v} : ${n} = ${v} km.${erkl}`
+        erklaerung: `Zuerst 1 h: ${n * v} : ${n} = ${v} km.${erkl}`,
+        hilfe: balken([
+          zeile(`${n} h`, n, BLAU, "1 h", `= ${n * v} km`),
+          x === 0.5
+            ? { links: "½ h", teile: [{ l: 0.5, farbe: GRUEN, text: "½ h" }], rechts: "= ? km", frage: true }
+            : zeile(`${x} h`, x, GRUEN, "1 h", "= ? km", true)
+        ]) + bt(`Zuerst: Wie viele km fährt der Zug in einem Kästchen (1 h)?`)
       };
     }
     function werIstSchneller() {
@@ -181,7 +219,11 @@
           tipp(`Rechne für beide: Wie weit kommen sie in 1 h?`),
         frage: "Wer ist schneller?", auswahl: [a, b], antwort: va > vb ? a : b,
         erklaerung: `${a}: ${va * na} : ${na} = ${va} km in 1 h. ${b}: ${vb * nb} : ${nb} = ${vb} km in 1 h. ` +
-          `Also ist ${va > vb ? a : b} schneller.`
+          `Also ist ${va > vb ? a : b} schneller.`,
+        hilfe: balken([
+          zeile(a, na, BLAU, "1 h", `= ${va * na} km`),
+          zeile(b, nb, GRUEN, "1 h", `= ${vb * nb} km`)
+        ]) + bt(`Jedes Kästchen ist 1 h. Wie viele km sind in <b>einem</b> Kästchen, bei ${a} und bei ${b}?`)
       };
     }
     function tank() {
@@ -192,7 +234,9 @@
           tabelle(wasser, oben, oben.map((o) => (o === 4 ? 4 * v : o === x ? "?" : null))) +
           `<p>${wasser.frage(x)}</p>`,
         frage: pfeil(wasser, x), antwort: x * v,
-        erklaerung: `1 min: ${4 * v} : 4 = ${v} l.` + (x === 1 ? "" : ` ${x} min: ${x} · ${v} = ${x * v} l.`)
+        erklaerung: `1 min: ${4 * v} : 4 = ${v} l.` + (x === 1 ? "" : ` ${x} min: ${x} · ${v} = ${x * v} l.`),
+        hilfe: balken([zeile("4 min", 4, BLAU, "1 min", `= ${4 * v} l`), zeile(`${x} min`, x, GRUEN, "1 min", "= ? l", true)]) +
+          bt(`Zuerst: Wie viele Liter fliessen in einem Kästchen (1 min)?`)
       };
     }
     function knobelstern() {
@@ -204,7 +248,15 @@
         frage: `x = ${acht ? 8 : 1} → y = ?`, antwort: acht ? 8 * k : k,
         erklaerung: acht
           ? `Plus-Regel: 3 + 5 = 8, also ${3 * k} + ${5 * k} = ${8 * k}.`
-          : `3 : 3 = 1, also ${3 * k} : 3 = ${k}.`
+          : `3 : 3 = 1, also ${3 * k} : 3 = ${k}.`,
+        hilfe: acht
+          ? balken([
+              zeile("x = 3", 3, BLAU, "", `y = ${3 * k}`),
+              zeile("x = 5", 5, GRUEN, "", `y = ${5 * k}`),
+              { links: "x = 8", teile: [...kaestchen(3, BLAU), ...kaestchen(5, GRUEN)], rechts: "y = ?", frage: true }
+            ]) + bt(`8 Kästchen = 3 blaue + 5 grüne.`)
+          : balken([zeile("x = 3", 3, BLAU, "", `y = ${3 * k}`), zeile("x = 1", 1, GRUEN, "", "y = ?", true)]) +
+            bt(`3 gleiche Kästchen sind zusammen ${3 * k}. Wie viel ist eines?`)
       };
     }
 

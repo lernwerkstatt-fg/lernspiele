@@ -7,6 +7,8 @@
 //   text:        HTML über der Frage (Geschichte, Tabelle, Tipp)
 //   auswahl:     ["Ja", "Nein"] → Knöpfe statt Eingabefeld
 //   erklaerung:  wird bei falscher Antwort gezeigt; dann geht es erst mit «Weiter» weiter
+//   hilfe:       HTML mit Bildhilfe (SVG aus shared/bilder.js). Erscheint hinter dem Knopf
+//                «💡 Hilfe zeigen» und öffnet sich bei falscher Antwort von selbst.
 //
 // Optional bei startQuiz: zurueck: Funktion (z. B. zeigeMenue). Dann führt der
 // Zurück-Knopf zur Stufenauswahl, sonst zur Übersicht.
@@ -48,9 +50,13 @@ function startQuiz({ titel, runden = 10, neueAufgabe, zurueck }) {
       ${aufgabe.text ? `<div class="kontext">${aufgabe.text}</div>` : ""}
       <div class="frage${aufgabe.text ? " mittel" : ""}">${frage}</div>
       ${eingabe}
+      ${aufgabe.hilfe ? `<button type="button" class="hilfe-knopf" id="hilfe-knopf" aria-expanded="false" aria-controls="hilfe">💡 Hilfe zeigen</button>
+      <div id="hilfe" class="hilfe" hidden>${aufgabe.hilfe}</div>` : ""}
       <p id="rueckmeldung" class="rueckmeldung" aria-live="polite"></p>
       <div id="erklaerung" class="erklaerung" aria-live="polite"></div>`;
     verbindeZurueck();
+    const hk = document.getElementById("hilfe-knopf");
+    if (hk) hk.addEventListener("click", () => zeigeHilfe(document.getElementById("hilfe").hidden));
     if (aufgabe.auswahl) {
       app.querySelectorAll(".wahl").forEach((b) =>
         b.addEventListener("click", () => pruefe(b.dataset.wert))
@@ -63,6 +69,14 @@ function startQuiz({ titel, runden = 10, neueAufgabe, zurueck }) {
         pruefe(feld.value.trim());
       });
     }
+  }
+
+  function zeigeHilfe(an) {
+    const hk = document.getElementById("hilfe-knopf");
+    if (!hk) return;
+    document.getElementById("hilfe").hidden = !an;
+    hk.setAttribute("aria-expanded", an);
+    hk.textContent = an ? "🙈 Hilfe verstecken" : "💡 Hilfe zeigen";
   }
 
   function pruefe(wert) {
@@ -80,9 +94,11 @@ function startQuiz({ titel, runden = 10, neueAufgabe, zurueck }) {
       rm.className = "rueckmeldung nochmal";
     }
     runde++;
-    if (!richtig && aufgabe.erklaerung) {
+    if (!richtig && (aufgabe.erklaerung || aufgabe.hilfe)) {
+      // Bei einem Fehler: Erklärung und Bild zeigen, dann in Ruhe mit «Weiter»
+      if (aufgabe.hilfe) zeigeHilfe(true);
       const box = document.getElementById("erklaerung");
-      box.innerHTML = `<p>${aufgabe.erklaerung}</p><button id="weiter" type="button">Weiter ➜</button>`;
+      box.innerHTML = `${aufgabe.erklaerung ? `<p>${aufgabe.erklaerung}</p>` : ""}<button id="weiter" type="button">Weiter ➜</button>`;
       const weiter = document.getElementById("weiter");
       weiter.addEventListener("click", zeigeAufgabe);
       weiter.focus();

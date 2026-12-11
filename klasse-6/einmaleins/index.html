@@ -9,17 +9,21 @@
 <body>
   <main id="app"></main>
   <script src="../../shared/quiz.js"></script>
+  <script src="../../shared/bilder.js"></script>
   <script>
     // Einmaleins-Training für die 6. Klasse: sechs Stufen, vom Auffrischen bis zum grossen Einmaleins.
     // Jede Stufe liefert eine neueAufgabe()-Funktion für die gemeinsame Engine (shared/quiz.js).
     const z = zufall;
+    // Bildhilfen (Punktefelder aus shared/bilder.js)
+    const bt = (t) => `<p class="bild-text">${t}</p>`;
+    const malBild = (a, b) => punktefeld(a, b) + bt(`${a} Reihen mit je ${b} Punkten. Tipp: Zähle in ${b}er-Schritten.`);
     const stufen = [
       {
         name: "Auffrischen",
         info: "Kleines Einmaleins gemischt, z. B. 6 · 7",
         neueAufgabe() {
           const a = z(2, 10), b = z(2, 10);
-          return { frage: `${a} · ${b}`, antwort: a * b };
+          return { frage: `${a} · ${b}`, antwort: a * b, hilfe: malBild(a, b) };
         }
       },
       {
@@ -28,8 +32,8 @@
         neueAufgabe() {
           const a = [6, 7, 8, 9][z(0, 3)], b = z(3, 10);
           return Math.random() < 0.5
-            ? { frage: `${a} · ${b}`, antwort: a * b }
-            : { frage: `${b} · ${a}`, antwort: a * b };
+            ? { frage: `${a} · ${b}`, antwort: a * b, hilfe: malBild(a, b) }
+            : { frage: `${b} · ${a}`, antwort: a * b, hilfe: malBild(b, a) };
         }
       },
       {
@@ -38,8 +42,10 @@
         neueAufgabe() {
           const a = z(2, 10), b = z(2, 10);
           return Math.random() < 0.5
-            ? { frage: `${a} · ? = ${a * b}`, antwort: b }
-            : { frage: `? · ${b} = ${a * b}`, antwort: a };
+            ? { frage: `${a} · ? = ${a * b}`, antwort: b,
+                hilfe: punktefeld(a, b) + bt(`${a * b} Punkte in ${a} Reihen. Wie viele Punkte hat <b>jede Reihe</b>?`) }
+            : { frage: `? · ${b} = ${a * b}`, antwort: a,
+                hilfe: punktefeld(a, b) + bt(`${a * b} Punkte, jede Reihe hat ${b}. Wie viele <b>Reihen</b> sind es?`) };
         }
       },
       {
@@ -47,7 +53,8 @@
         info: "Umkehraufgaben, z. B. 56 : 7",
         neueAufgabe() {
           const a = z(2, 10), b = z(2, 10);
-          return { frage: `${a * b} : ${a}`, antwort: b };
+          return { frage: `${a * b} : ${a}`, antwort: b,
+            hilfe: punktefeld(a, b) + bt(`${a * b} Punkte, gleich verteilt auf ${a} Reihen. Wie viele sind in <b>einer Reihe</b>?`) };
         }
       },
       {
@@ -56,9 +63,12 @@
         neueAufgabe() {
           const a = z(2, 9), b = z(2, 9), f = [10, 100][z(0, 1)];
           const art = z(1, 3);
-          if (art === 1) return { frage: `${a * f} · ${b}`, antwort: a * f * b };
-          if (art === 2) return { frage: `${a} · ${b * f}`, antwort: a * b * f };
-          return { frage: `${a * b * f} : ${a}`, antwort: b * f };
+          const bild = punktefeld(a, b, { einheit: String(f) });
+          const malHilfe = bild + bt(`Jeder Punkt ist <b>${f}</b> wert. Rechne zuerst ${a} · ${b}. Dann mal ${f}.`);
+          if (art === 1) return { frage: `${a * f} · ${b}`, antwort: a * f * b, hilfe: malHilfe };
+          if (art === 2) return { frage: `${a} · ${b * f}`, antwort: a * b * f, hilfe: malHilfe };
+          return { frage: `${a * b * f} : ${a}`, antwort: b * f,
+            hilfe: bild + bt(`${a * b * f} sind ${a * b} Punkte zu je ${f}. Rechne zuerst ${a * b} : ${a}. Dann mal ${f}.`) };
         }
       },
       {
@@ -66,7 +76,9 @@
         info: "Für Profis: 11 bis 20 mal 2 bis 9, z. B. 14 · 6",
         neueAufgabe() {
           const a = z(11, 20), b = z(2, 9);
-          return { frage: `${a} · ${b}`, antwort: a * b };
+          return { frage: `${a} · ${b}`, antwort: a * b,
+            hilfe: punktefeld(b, a, { teil: 10 }) +
+              bt(`Teile ${a} in 10 und ${a - 10}: <span class="f-blau">10 · ${b}</span> + <span class="f-orange">${a - 10} · ${b}</span>`) };
         }
       }
     ];

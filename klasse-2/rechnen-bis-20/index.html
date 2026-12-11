@@ -9,6 +9,7 @@
 <body>
   <main id="app"></main>
   <script src="../../shared/quiz.js"></script>
+  <script src="../../shared/bilder.js"></script>
   <script>
     // Plus und Minus im Zahlenraum bis 20, ohne negative Ergebnisse
     startQuiz({
@@ -16,10 +17,10 @@
       neueAufgabe() {
         if (Math.random() < 0.5) {
           const a = zufall(1, 19), b = zufall(1, 20 - a);
-          return { frage: `${a} + ${b}`, antwort: a + b };
+          return { frage: `${a} + ${b}`, antwort: a + b, hilfe: zwanzigerfeld(a, b, "plus") };
         }
         const a = zufall(2, 20), b = zufall(1, a);
-        return { frage: `${a} − ${b}`, antwort: a - b };
+        return { frage: `${a} − ${b}`, antwort: a - b, hilfe: zwanzigerfeld(a, b, "minus") };
       }
     });
   </script>

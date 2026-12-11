@@ -9,6 +9,7 @@
 <body>
   <main id="app"></main>
   <script src="../../shared/quiz.js"></script>
+  <script src="../../shared/bilder.js"></script>
   <script>
     // Bruch vollständig kürzen, Antwort als z.B. 3/4
     const ggt = (a, b) => (b ? ggt(b, a % b) : a);
@@ -18,7 +19,14 @@
         let z, n;
         do { z = zufall(1, 9); n = zufall(z + 1, 12); } while (ggt(z, n) !== 1);
         const f = zufall(2, 6);
-        return { frage: `${z * f}/${n * f} kürzen`, antwort: `${z}/${n}` };
+        return {
+          frage: `${z * f}/${n * f} kürzen`, antwort: `${z}/${n}`,
+          // Bildhilfe: Streifen mit ${n * f} Teilen, dicke Striche fassen je f Teile zusammen
+          hilfe: bruchstreifen(z * f, n * f) +
+            `<p class="bild-text">${z * f} von ${n * f} Teilen sind gefärbt. Fasse immer <b>${f} Teile</b> zusammen:</p>` +
+            bruchstreifen(z * f, n * f, f) +
+            `<p class="bild-text">Zähle die grossen Teile: Wie viele sind gefärbt? Wie viele gibt es?</p>`
+        };
       }
     });
   </script>

@@ -50,3 +50,19 @@ a { color: #3a7bd5; }
 }
 .zurueck:hover, .zurueck:focus { background: #3a7bd5; color: #fff; }
 main h1 { clear: both; }
+
+/* Bildhilfen: zuschaltbar mit «Hilfe zeigen» */
+.hilfe-knopf {
+  font-size: 1.2rem; padding: .4rem 1rem; font-family: inherit;
+  background: #fff3c4; color: #6b4e00; border: 2px solid #e6c55a;
+}
+.hilfe-knopf:hover, .hilfe-knopf:focus { background: #ffe58a; }
+.hilfe {
+  background: #fff; border-radius: 16px; padding: .8rem; margin: .6rem auto;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08); max-width: 100%; overflow-x: auto;
+}
+.hilfe svg.bild { max-width: 100%; height: auto; display: block; margin: .4rem auto; }
+.bild-text { font-size: 1.2rem; margin: .4rem 0; line-height: 1.4; }
+.f-blau { color: #2f6db5; font-weight: 700; }
+.f-rot { color: #c2422c; font-weight: 700; }
+.f-orange { color: #c2571a; font-weight: 700; }
