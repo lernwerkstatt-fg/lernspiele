@@ -9,7 +9,7 @@ Läuft ohne Installation: `index.html` im Browser öffnen oder über GitHub Page
 |---|---|
 | `klasse-2/` | Übungen für die 2. Klasse (z. B. Rechnen bis 20) |
 | `klasse-4/` | Übungen für die 4. Klasse (z. B. Einmaleins) |
-| `klasse-6/` | Übungen für die 6. Klasse (z. B. Brüche kürzen, Einmaleins-Training) |
+| `klasse-6/` | Übungen für die 6. Klasse (z. B. Brüche kürzen, Einmaleins-Training, Proportionalität) |
 | `shared/` | Gemeinsame Übungs-Engine (`quiz.js`) und Gestaltung (`style.css`) |
 
 ## Neue Übung hinzufügen

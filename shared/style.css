@@ -27,3 +27,17 @@ button:disabled { opacity: .5; }
 }
 .karte strong { display: block; font-size: 1.5rem; margin-bottom: .3rem; }
 a { color: #3a7bd5; }
+
+/* Aufgaben mit Geschichte und Tabelle (z. B. Proportionalität) */
+.kontext { font-size: 1.3rem; line-height: 1.5; margin: 1rem 0; }
+.kontext p { margin: .5rem 0; }
+.kontext .tipp { color: #555; background: #fff3c4; border-radius: 10px; padding: .4rem .8rem; display: inline-block; }
+.wt { border-collapse: collapse; margin: 1rem auto; background: #fff; font-size: 1.3rem; }
+.wt th, .wt td { border: 2px solid #999; padding: .4rem .8rem; min-width: 3.2rem; }
+.wt th { background: #e6effb; }
+.wt td.name, .wt th.name { text-align: left; font-weight: 600; }
+.wt .luecke { background: #fff3c4; color: #c2571a; font-weight: 700; }
+.frage.mittel { font-size: 2.2rem; margin: 1rem 0; }
+.auswahl { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.erklaerung { font-size: 1.3rem; }
+.erklaerung p { background: #fff; border-radius: 12px; padding: .6rem 1rem; box-shadow: 0 2px 8px rgba(0,0,0,.08); }

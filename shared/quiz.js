@@ -2,6 +2,11 @@
 // Jede Übung ruft startQuiz({ titel, runden, neueAufgabe }) auf.
 // neueAufgabe() gibt { frage: "3 + 4", antwort: "7" } zurück.
 // Enthält die Frage schon ein "?" (z. B. "7 · ? = 56"), wird kein "= ?" angehängt.
+//
+// Optionale Felder einer Aufgabe:
+//   text:        HTML über der Frage (Geschichte, Tabelle, Tipp)
+//   auswahl:     ["Ja", "Nein"] → Knöpfe statt Eingabefeld
+//   erklaerung:  wird bei falscher Antwort gezeigt; dann geht es erst mit «Weiter» weiter
 
 function startQuiz({ titel, runden = 10, neueAufgabe }) {
   const app = document.getElementById("app");
@@ -12,29 +17,44 @@ function startQuiz({ titel, runden = 10, neueAufgabe }) {
   function zeigeAufgabe() {
     if (runde >= runden) return zeigeEnde();
     aufgabe = neueAufgabe();
+    const frage = aufgabe.frage.includes("?") ? aufgabe.frage : aufgabe.frage + " = ?";
+    const eingabe = aufgabe.auswahl
+      ? `<div class="auswahl">${aufgabe.auswahl
+          .map((a) => `<button type="button" class="wahl" data-wert="${a}">${a}</button>`)
+          .join("")}</div>`
+      : `<form id="form">
+          <input id="eingabe" inputmode="decimal" autocomplete="off" autofocus aria-label="Antwort">
+          <button type="submit">Prüfen</button>
+        </form>`;
     app.innerHTML = `
       <h1>${titel}</h1>
       <p class="fortschritt">Aufgabe ${runde + 1} von ${runden} · ⭐ ${punkte}</p>
-      <div class="frage">${aufgabe.frage.includes("?") ? aufgabe.frage : aufgabe.frage + " = ?"}</div>
-      <form id="form">
-        <input id="eingabe" inputmode="numeric" autocomplete="off" autofocus aria-label="Antwort">
-        <button type="submit">Prüfen</button>
-      </form>
-      <p id="rueckmeldung" class="rueckmeldung" aria-live="polite"></p>`;
-    const eingabe = document.getElementById("eingabe");
-    eingabe.focus();
-    document.getElementById("form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      pruefe(eingabe.value.trim());
-    });
+      ${aufgabe.text ? `<div class="kontext">${aufgabe.text}</div>` : ""}
+      <div class="frage${aufgabe.text ? " mittel" : ""}">${frage}</div>
+      ${eingabe}
+      <p id="rueckmeldung" class="rueckmeldung" aria-live="polite"></p>
+      <div id="erklaerung" class="erklaerung" aria-live="polite"></div>`;
+    if (aufgabe.auswahl) {
+      app.querySelectorAll(".wahl").forEach((b) =>
+        b.addEventListener("click", () => pruefe(b.dataset.wert))
+      );
+    } else {
+      const feld = document.getElementById("eingabe");
+      feld.focus();
+      document.getElementById("form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        pruefe(feld.value.trim());
+      });
+    }
   }
 
   function pruefe(wert) {
     if (wert === "") return;
     const rm = document.getElementById("rueckmeldung");
-    const form = document.getElementById("form");
-    form.querySelector("button").disabled = true;
-    if (wert.replace(/\s/g, "") === String(aufgabe.antwort)) {
+    app.querySelectorAll("form button, .wahl, #eingabe").forEach((el) => (el.disabled = true));
+    const normal = (s) => String(s).replace(/\s/g, "").replace(",", ".");
+    const richtig = normal(wert) === normal(aufgabe.antwort);
+    if (richtig) {
       punkte++;
       rm.textContent = "Super, richtig! 🎉";
       rm.className = "rueckmeldung gut";
@@ -43,7 +63,15 @@ function startQuiz({ titel, runden = 10, neueAufgabe }) {
       rm.className = "rueckmeldung nochmal";
     }
     runde++;
-    setTimeout(zeigeAufgabe, 1400);
+    if (!richtig && aufgabe.erklaerung) {
+      const box = document.getElementById("erklaerung");
+      box.innerHTML = `<p>${aufgabe.erklaerung}</p><button id="weiter" type="button">Weiter ➜</button>`;
+      const weiter = document.getElementById("weiter");
+      weiter.addEventListener("click", zeigeAufgabe);
+      weiter.focus();
+    } else {
+      setTimeout(zeigeAufgabe, 1400);
+    }
   }
 
   function zeigeEnde() {
