@@ -28,10 +28,8 @@ function zwanzigerfeld(a, b, art) {
       s += `<path d="M${x(i) - d} ${y(i) - d}L${x(i) + d} ${y(i) + d}M${x(i) + d} ${y(i) - d}L${x(i) - d} ${y(i) + d}" stroke="${ROT}" stroke-width="4" stroke-linecap="round"/>`;
     }
   }
-  const text = art === "plus"
-    ? `<span class="f-blau">${a} blaue</span> und <span class="f-rot">${b} rote</span> Punkte. Wie viele sind es zusammen?`
-    : `Du hast <span class="f-blau">${a} Punkte</span>. <span class="f-rot">${b} sind weg</span>. Wie viele bleiben?`;
-  return svgBox(breite, hoehe, s, `Zwanzigerfeld für ${a} ${art} ${b}`) + notiz(text);
+  const text = t(art === "plus" ? "zf_plus" : "zf_minus", { a, b });
+  return svgBox(breite, hoehe, s, `${t("aria_zwanziger")}: ${a} ${art === "plus" ? "+" : "−"} ${b}`) + notiz(text);
 }
 
 // ---------- Punktefeld für das Einmaleins ----------
@@ -48,7 +46,7 @@ function punktefeld(zeilen, spalten, { teil = 0, einheit = "" } = {}) {
       if (einheit) s += `<text x="${pos(sp)}" y="${pos(z) + 4}" font-size="${einheit.length > 2 ? 9 : 11}" text-anchor="middle" fill="#fff" font-weight="700">${einheit}</text>`;
     }
   const breite = pos(spalten - 1) + r + rand, hoehe = pos(zeilen - 1) + r + rand;
-  return svgBox(breite, hoehe, s, `Punktefeld ${zeilen} Reihen mit je ${spalten} Punkten`);
+  return svgBox(breite, hoehe, s, `${t("aria_punktefeld")}: ${zeilen} × ${spalten}`);
 }
 
 // ---------- Bruchstreifen ----------
@@ -62,7 +60,7 @@ function bruchstreifen(zaehler, nenner, gruppe = 1) {
     for (let i = 0; i <= nenner; i += gruppe)
       s += `<line x1="${rand + i * w}" y1="${rand - 6}" x2="${rand + i * w}" y2="${hoehe - rand + 6}" stroke="#222" stroke-width="4"/>`;
   s += `<rect x="${rand}" y="${rand}" width="${breite - 2 * rand}" height="${hoehe - 2 * rand}" fill="none" stroke="#222" stroke-width="3"/>`;
-  return svgBox(breite, hoehe, s, `Streifen mit ${nenner} Teilen, ${zaehler} gefärbt`);
+  return svgBox(breite, hoehe, s, `${t("aria_bruch")}: ${zaehler}/${nenner}`);
 }
 
 // ---------- Balkenmodell (Proportionalität) ----------
@@ -70,7 +68,7 @@ function bruchstreifen(zaehler, nenner, gruppe = 1) {
 // Die Länge l jedes Kästchens ist proportional; so sieht man «doppelt so lange → doppelt so weit».
 const kaestchen = (n, farbe, text = "") => Array.from({ length: n }, () => ({ l: 1, farbe, text }));
 function balken(zeilen) {
-  const links = 78, rechts = 120, platz = 430, hoeheZeile = 46, rand = 8;
+  const links = 100, rechts = 120, platz = 430, hoeheZeile = 46, rand = 8;
   const max = Math.max(...zeilen.map((z) => z.teile.reduce((s, t) => s + t.l, 0)));
   const einheit = Math.min(60, platz / max);
   let s = "";
@@ -87,5 +85,5 @@ function balken(zeilen) {
     s += `<text x="${x + 8}" y="${y + 24}" font-size="17" font-weight="700" fill="${z.frage ? "#c2571a" : "#2b2b2b"}">${z.rechts}</text>`;
   });
   const breite = links + max * einheit + rechts, hoehe = 2 * rand + zeilen.length * hoeheZeile - 12;
-  return svgBox(breite, hoehe, s, "Balkenbild: " + zeilen.map((z) => `${z.links} ${z.rechts}`).join(", "));
+  return svgBox(breite, hoehe, s, t("aria_balken") + ": " + zeilen.map((z) => `${z.links} ${z.rechts}`).join(", "));
 }

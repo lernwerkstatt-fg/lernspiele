@@ -3,11 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Einmaleins-Training</title>
+  <title data-t="training">Einmaleins-Training</title>
   <link rel="stylesheet" href="../../shared/style.css">
 </head>
 <body>
   <main id="app"></main>
+  <script src="../../shared/texte.js"></script>
+  <script src="../../shared/i18n.js"></script>
   <script src="../../shared/quiz.js"></script>
   <script src="../../shared/bilder.js"></script>
   <script>
@@ -16,19 +18,19 @@
     const z = zufall;
     // Bildhilfen (Punktefelder aus shared/bilder.js)
     const bt = (t) => `<p class="bild-text">${t}</p>`;
-    const malBild = (a, b) => punktefeld(a, b) + bt(`${a} Reihen mit je ${b} Punkten. Tipp: Zähle in ${b}er-Schritten.`);
+    const malBild = (a, b) => punktefeld(a, b) + bt(t("mal_bild", { a, b }));
     const stufen = [
       {
-        name: "Auffrischen",
-        info: "Kleines Einmaleins gemischt, z. B. 6 · 7",
+        name: t("et1_name"),
+        info: t("et1_info"),
         neueAufgabe() {
           const a = z(2, 10), b = z(2, 10);
           return { frage: `${a} · ${b}`, antwort: a * b, hilfe: malBild(a, b) };
         }
       },
       {
-        name: "Knacknüsse",
-        info: "Nur die schwierigen Reihen 6, 7, 8 und 9",
+        name: t("et2_name"),
+        info: t("et2_info"),
         neueAufgabe() {
           const a = [6, 7, 8, 9][z(0, 3)], b = z(3, 10);
           return Math.random() < 0.5
@@ -37,48 +39,48 @@
         }
       },
       {
-        name: "Lücken füllen",
-        info: "Welche Zahl fehlt? z. B. 7 · ? = 56",
+        name: t("et3_name"),
+        info: t("et3_info"),
         neueAufgabe() {
           const a = z(2, 10), b = z(2, 10);
           return Math.random() < 0.5
             ? { frage: `${a} · ? = ${a * b}`, antwort: b,
-                hilfe: punktefeld(a, b) + bt(`${a * b} Punkte in ${a} Reihen. Wie viele Punkte hat <b>jede Reihe</b>?`) }
+                hilfe: punktefeld(a, b) + bt(t("luecke_reihe", { p: a * b, a })) }
             : { frage: `? · ${b} = ${a * b}`, antwort: a,
-                hilfe: punktefeld(a, b) + bt(`${a * b} Punkte, jede Reihe hat ${b}. Wie viele <b>Reihen</b> sind es?`) };
+                hilfe: punktefeld(a, b) + bt(t("luecke_reihen", { p: a * b, b })) };
         }
       },
       {
-        name: "Geteilt",
-        info: "Umkehraufgaben, z. B. 56 : 7",
+        name: t("et4_name"),
+        info: t("et4_info"),
         neueAufgabe() {
           const a = z(2, 10), b = z(2, 10);
           return { frage: `${a * b} : ${a}`, antwort: b,
-            hilfe: punktefeld(a, b) + bt(`${a * b} Punkte, gleich verteilt auf ${a} Reihen. Wie viele sind in <b>einer Reihe</b>?`) };
+            hilfe: punktefeld(a, b) + bt(t("geteilt_hilfe", { p: a * b, a })) };
         }
       },
       {
-        name: "Mit Zehnern",
-        info: "z. B. 40 · 7, 6 · 800 oder 420 : 6",
+        name: t("et5_name"),
+        info: t("et5_info"),
         neueAufgabe() {
           const a = z(2, 9), b = z(2, 9), f = [10, 100][z(0, 1)];
           const art = z(1, 3);
           const bild = punktefeld(a, b, { einheit: String(f) });
-          const malHilfe = bild + bt(`Jeder Punkt ist <b>${f}</b> wert. Rechne zuerst ${a} · ${b}. Dann mal ${f}.`);
+          const malHilfe = bild + bt(t("zehner_mal", { f, a, b }));
           if (art === 1) return { frage: `${a * f} · ${b}`, antwort: a * f * b, hilfe: malHilfe };
           if (art === 2) return { frage: `${a} · ${b * f}`, antwort: a * b * f, hilfe: malHilfe };
           return { frage: `${a * b * f} : ${a}`, antwort: b * f,
-            hilfe: bild + bt(`${a * b * f} sind ${a * b} Punkte zu je ${f}. Rechne zuerst ${a * b} : ${a}. Dann mal ${f}.`) };
+            hilfe: bild + bt(t("zehner_geteilt", { q: a * b * f, p: a * b, f, a })) };
         }
       },
       {
-        name: "Grosses Einmaleins",
-        info: "Für Profis: 11 bis 20 mal 2 bis 9, z. B. 14 · 6",
+        name: t("et6_name"),
+        info: t("et6_info"),
         neueAufgabe() {
           const a = z(11, 20), b = z(2, 9);
           return { frage: `${a} · ${b}`, antwort: a * b,
             hilfe: punktefeld(b, a, { teil: 10 }) +
-              bt(`Teile ${a} in 10 und ${a - 10}: <span class="f-blau">10 · ${b}</span> + <span class="f-orange">${a - 10} · ${b}</span>`) };
+              bt(`${t("gross_teile", { a, r: a - 10 })} <span class="f-blau">10 · ${b}</span> + <span class="f-orange">${a - 10} · ${b}</span>`) };
         }
       }
     ];
@@ -86,15 +88,15 @@
     function zeigeMenue() {
       const app = document.getElementById("app");
       app.innerHTML = `
-        <h1>Einmaleins-Training ✖️</h1>
-        <p>Wähle deine Stufe. Jede Runde hat 10 Aufgaben.</p>
+        <h1>${t("training")} ✖️</h1>
+        <p>${t("training_menue")}</p>
         <div class="karten">
           ${stufen.map((s, i) => `
             <button class="karte stufe" data-i="${i}">
               <strong>${i + 1}. ${s.name}</strong>${s.info}
             </button>`).join("")}
         </div>
-        <p><a href="../../index.html">Zurück zur Übersicht</a></p>`;
+        <p><a href="../../index.html">${t("zur_uebersicht")}</a></p>`;
       app.querySelectorAll(".stufe").forEach((btn) =>
         btn.addEventListener("click", () => {
           const s = stufen[btn.dataset.i];
