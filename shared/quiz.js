@@ -98,7 +98,7 @@ function startQuiz({ titel, runden = 10, neueAufgabe, zurueck }) {
       // Bei einem Fehler: Erklärung und Bild zeigen, dann in Ruhe mit «Weiter»
       if (aufgabe.hilfe) zeigeHilfe(true);
       const box = document.getElementById("erklaerung");
-      box.innerHTML = `${aufgabe.erklaerung ? `<p>${aufgabe.erklaerung}</p>` : ""}<button id="weiter" type="button">Weiter ➜</button>`;
+      box.innerHTML = `${aufgabe.erklaerung ? `<p>${aufgabe.erklaerung.replace(/\.\./g, ".")}</p>` : ""}<button id="weiter" type="button">Weiter ➜</button>`;
       const weiter = document.getElementById("weiter");
       weiter.addEventListener("click", zeigeAufgabe);
       weiter.focus();
