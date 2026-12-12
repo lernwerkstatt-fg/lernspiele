@@ -3,20 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Einmaleins</title>
+  <title data-t="einmaleins">Einmaleins</title>
   <link rel="stylesheet" href="../../shared/style.css">
 </head>
 <body>
   <main id="app"></main>
+  <script src="../../shared/texte.js"></script>
+  <script src="../../shared/i18n.js"></script>
   <script src="../../shared/quiz.js"></script>
   <script src="../../shared/bilder.js"></script>
   <script>
     // Kleines Einmaleins, gemischt
     // Bildhilfe: a Reihen mit je b Punkten
     const malBild = (a, b) => punktefeld(a, b) +
-      `<p class="bild-text">${a} Reihen mit je ${b} Punkten. Tipp: Zähle in ${b}er-Schritten.</p>`;
+      `<p class="bild-text">${t("mal_bild", { a, b })}</p>`;
     startQuiz({
-      titel: "Einmaleins",
+      titel: t("einmaleins"),
       neueAufgabe() {
         const a = zufall(2, 10), b = zufall(2, 10);
         return { frage: `${a} · ${b}`, antwort: a * b, hilfe: malBild(a, b) };

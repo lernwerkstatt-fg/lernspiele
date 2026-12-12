@@ -10,6 +10,8 @@
 //   hilfe:       HTML mit Bildhilfe (SVG aus shared/bilder.js). Erscheint hinter dem Knopf
 //                «💡 Hilfe zeigen» und öffnet sich bei falscher Antwort von selbst.
 //
+// Texte kommen aus shared/texte.js über t("schluessel") (siehe shared/i18n.js).
+//
 // Optional bei startQuiz: zurueck: Funktion (z. B. zeigeMenue). Dann führt der
 // Zurück-Knopf zur Stufenauswahl, sonst zur Übersicht.
 
@@ -23,8 +25,8 @@ function startQuiz({ titel, runden = 10, neueAufgabe, zurueck }) {
   // Zurück-Knopf oben links, jederzeit sichtbar
   function zurueckKnopf() {
     return zurueck
-      ? `<button type="button" class="zurueck" id="zurueck">← Zurück zu den Stufen</button>`
-      : `<a class="zurueck" href="../../index.html">← Zurück zur Übersicht</a>`;
+      ? `<button type="button" class="zurueck" id="zurueck">← ${t("zu_den_stufen")}</button>`
+      : `<a class="zurueck" href="../../index.html">← ${t("zur_uebersicht")}</a>`;
   }
   function verbindeZurueck() {
     const k = document.getElementById("zurueck");
@@ -40,17 +42,17 @@ function startQuiz({ titel, runden = 10, neueAufgabe, zurueck }) {
           .map((a) => `<button type="button" class="wahl" data-wert="${a}">${a}</button>`)
           .join("")}</div>`
       : `<form id="form">
-          <input id="eingabe" inputmode="decimal" autocomplete="off" autofocus aria-label="Antwort">
-          <button type="submit">Prüfen</button>
+          <input id="eingabe" inputmode="decimal" autocomplete="off" autofocus aria-label="${t("antwort")}">
+          <button type="submit">${t("pruefen")}</button>
         </form>`;
     app.innerHTML = `
       ${zurueckKnopf()}
       <h1>${titel}</h1>
-      <p class="fortschritt">Aufgabe ${runde + 1} von ${runden} · ⭐ ${punkte}</p>
+      <p class="fortschritt">${t("aufgabe_von", { n: runde + 1, total: runden })} · ⭐ ${punkte}</p>
       ${aufgabe.text ? `<div class="kontext">${aufgabe.text}</div>` : ""}
       <div class="frage${aufgabe.text ? " mittel" : ""}">${frage}</div>
       ${eingabe}
-      ${aufgabe.hilfe ? `<button type="button" class="hilfe-knopf" id="hilfe-knopf" aria-expanded="false" aria-controls="hilfe">💡 Hilfe zeigen</button>
+      ${aufgabe.hilfe ? `<button type="button" class="hilfe-knopf" id="hilfe-knopf" aria-expanded="false" aria-controls="hilfe">${t("hilfe_zeigen")}</button>
       <div id="hilfe" class="hilfe" hidden>${aufgabe.hilfe}</div>` : ""}
       <p id="rueckmeldung" class="rueckmeldung" aria-live="polite"></p>
       <div id="erklaerung" class="erklaerung" aria-live="polite"></div>`;
@@ -76,7 +78,7 @@ function startQuiz({ titel, runden = 10, neueAufgabe, zurueck }) {
     if (!hk) return;
     document.getElementById("hilfe").hidden = !an;
     hk.setAttribute("aria-expanded", an);
-    hk.textContent = an ? "🙈 Hilfe verstecken" : "💡 Hilfe zeigen";
+    hk.textContent = an ? t("hilfe_verstecken") : t("hilfe_zeigen");
   }
 
   function pruefe(wert) {
@@ -87,10 +89,10 @@ function startQuiz({ titel, runden = 10, neueAufgabe, zurueck }) {
     const richtig = normal(wert) === normal(aufgabe.antwort);
     if (richtig) {
       punkte++;
-      rm.textContent = "Super, richtig! 🎉";
+      rm.textContent = t("super_richtig");
       rm.className = "rueckmeldung gut";
     } else {
-      rm.textContent = `Fast! Richtig ist ${aufgabe.antwort}.`;
+      rm.textContent = t("fast_richtig_ist", { a: aufgabe.antwort });
       rm.className = "rueckmeldung nochmal";
     }
     runde++;
@@ -98,7 +100,7 @@ function startQuiz({ titel, runden = 10, neueAufgabe, zurueck }) {
       // Bei einem Fehler: Erklärung und Bild zeigen, dann in Ruhe mit «Weiter»
       if (aufgabe.hilfe) zeigeHilfe(true);
       const box = document.getElementById("erklaerung");
-      box.innerHTML = `${aufgabe.erklaerung ? `<p>${aufgabe.erklaerung.replace(/\.\./g, ".")}</p>` : ""}<button id="weiter" type="button">Weiter ➜</button>`;
+      box.innerHTML = `${aufgabe.erklaerung ? `<p>${aufgabe.erklaerung.replace(/\.\./g, ".")}</p>` : ""}<button id="weiter" type="button">${t("weiter")}</button>`;
       const weiter = document.getElementById("weiter");
       weiter.addEventListener("click", zeigeAufgabe);
       weiter.focus();
@@ -109,11 +111,11 @@ function startQuiz({ titel, runden = 10, neueAufgabe, zurueck }) {
 
   function zeigeEnde() {
     app.innerHTML = `
-      <h1>Geschafft! 🌟</h1>
-      <p class="frage">${punkte} von ${runden} richtig</p>
-      <button onclick="location.reload()">Nochmal spielen</button>
-      ${zurueck ? `<button type="button" id="zurueck">Andere Stufe wählen</button>` : ""}
-      <p><a href="../../index.html">Zurück zur Übersicht</a></p>`;
+      <h1>${t("geschafft")}</h1>
+      <p class="frage">${t("x_von_y_richtig", { p: punkte, n: runden })}</p>
+      <button onclick="location.reload()">${t("nochmal_spielen")}</button>
+      ${zurueck ? `<button type="button" id="zurueck">${t("andere_stufe")}</button>` : ""}
+      <p><a href="../../index.html">${t("zur_uebersicht")}</a></p>`;
     verbindeZurueck();
   }
 

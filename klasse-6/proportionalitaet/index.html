@@ -3,36 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Proportionalität</title>
+  <title data-t="proportionalitaet">Proportionalität</title>
   <link rel="stylesheet" href="../../shared/style.css">
 </head>
 <body>
   <main id="app"></main>
+  <script src="../../shared/texte.js"></script>
+  <script src="../../shared/i18n.js"></script>
   <script src="../../shared/quiz.js"></script>
   <script src="../../shared/bilder.js"></script>
   <script src="aufgaben.js"></script>
   <script>
     // Übung Proportionalität: Stufenwahl. Die Aufgaben stehen in aufgaben.js.
     const stufen = [
-      { name: "Stufe 1 – mit Hilfe", info: "Tabellen ergänzen mit Tipp: plus, mal 2, halb so lange",
+      { name: t("ps1_name"), info: t("ps1_info"),
         typen: [plusSchritt, verdoppeln, halbDoppelt] },
-      { name: "Stufe 2 – Schritt für Schritt", info: "Zuerst 1 ausrechnen, Plus-Regel, proportional oder nicht?",
+      { name: t("ps2_name"), info: t("ps2_info"),
         typen: [aufEins, ueberEins, plusRegel, proportionalOderNicht] },
-      { name: "Stufe 3 – wie die Klasse", info: "Zug, Wassertank, Wer ist schneller? und ein Knobelstern ⭐",
+      { name: t("ps3_name"), info: t("ps3_info"),
         typen: [zug, tank, werIstSchneller, knobelstern] }
     ];
 
     function zeigeMenue() {
       const app = document.getElementById("app");
       app.innerHTML = `
-        <h1>Proportionalität 🚲</h1>
+        <h1>${t("proportionalitaet")} 🚲</h1>
         <div class="kontext">
-          <p><b>So geht's:</b> Mia fährt Velo. In 1 Stunde fährt sie 10 km.</p>
+          <p>${t("so_gehts")}</p>
           ${tabelle(velo, [1, 2, 3, 4], [10, 20, 30, 40])}
-          <p><b>Mal-Regel:</b> doppelt so lange → doppelt so weit.<br>
-             <b>Plus-Regel:</b> 1 h + 2 h = 3 h, also 10 km + 20 km = 30 km.</p>
+          <p>${t("regeln")}</p>
         </div>
-        <p>Wähle deine Stufe. Jede Runde hat 8 Aufgaben. Du hast so viel Zeit, wie du brauchst.</p>
+        <p>${t("prop_menue")}</p>
         <div class="karten">
           ${stufen.map((s, i) => `
             <button class="karte stufe" data-i="${i}">
@@ -40,9 +41,9 @@
             </button>`).join("")}
         </div>
         <a class="karte pruefung-karte" href="pruefung.html">
-          <strong>📝 Prüfung</strong>Alles gemischt, 14 Aufgaben. Am Schluss siehst du, was du schon gut kannst und was du noch üben kannst.
+          <strong>📝 ${t("pruefung")}</strong>${t("pruefung_karte")}
         </a>
-        <p><a href="../../index.html">Zurück zur Übersicht</a></p>`;
+        <p><a href="../../index.html">${t("zur_uebersicht")}</a></p>`;
       app.querySelectorAll(".stufe").forEach((btn) =>
         btn.addEventListener("click", () => starteStufe(btn.dataset.i)));
     }

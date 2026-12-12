@@ -3,29 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Brüche kürzen</title>
+  <title data-t="brueche">Brüche kürzen</title>
   <link rel="stylesheet" href="../../shared/style.css">
 </head>
 <body>
   <main id="app"></main>
+  <script src="../../shared/texte.js"></script>
+  <script src="../../shared/i18n.js"></script>
   <script src="../../shared/quiz.js"></script>
   <script src="../../shared/bilder.js"></script>
   <script>
     // Bruch vollständig kürzen, Antwort als z.B. 3/4
     const ggt = (a, b) => (b ? ggt(b, a % b) : a);
     startQuiz({
-      titel: "Brüche kürzen",
+      titel: t("brueche"),
       neueAufgabe() {
         let z, n;
         do { z = zufall(1, 9); n = zufall(z + 1, 12); } while (ggt(z, n) !== 1);
         const f = zufall(2, 6);
         return {
-          frage: `${z * f}/${n * f} kürzen`, antwort: `${z}/${n}`,
+          frage: t("kuerzen_frage", { b: `${z * f}/${n * f}` }), antwort: `${z}/${n}`,
           // Bildhilfe: Streifen mit ${n * f} Teilen, dicke Striche fassen je f Teile zusammen
           hilfe: bruchstreifen(z * f, n * f) +
-            `<p class="bild-text">${z * f} von ${n * f} Teilen sind gefärbt. Fasse immer <b>${f} Teile</b> zusammen:</p>` +
+            `<p class="bild-text">${t("bruch_gefaerbt", { z: z * f, n: n * f, f })}</p>` +
             bruchstreifen(z * f, n * f, f) +
-            `<p class="bild-text">Zähle die grossen Teile: Wie viele sind gefärbt? Wie viele gibt es?</p>`
+            `<p class="bild-text">${t("bruch_zaehle")}</p>`
         };
       }
     });
