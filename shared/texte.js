@@ -46,7 +46,7 @@ const TEXTE = {
   nein: { de: "Nein", it: "No", es: "No", sq: "Jo", sr: "Ne", tr: "Hayır" },
 
   // ---------- Startseite ----------
-  lernspiele: { de: "Lernspiele", it: "Giochi didattici", es: "Juegos educativos", sq: "Lojëra mësimore", sr: "Igre za učenje", tr: "Eğitici oyunlar" },
+  lernspiele: { de: "Mathe-Lernspiele", it: "Giochi di matematica", es: "Juegos de matemáticas", sq: "Lojëra matematike", sr: "Matematičke igre", tr: "Matematik oyunları" },
   begruessung: { de: "Willkommen in meiner Mathe-Lernwerkstatt! Geduld und Wiederholung bringen dich ans Ziel ;)", it: "Benvenuto nel mio laboratorio di matematica! Pazienza e ripetizione ti portano al traguardo ;)", es: "¡Bienvenido a mi taller de matemáticas! La paciencia y la repetición te llevan a la meta ;)", sq: "Mirë se vjen në punëtorinë time të matematikës! Durimi dhe përsëritja të çojnë te qëllimi ;)", sr: "Dobro došao u moju matematičku radionicu! Strpljenje i ponavljanje vode te do cilja ;)", tr: "Matematik atölyeme hoş geldin! Sabır ve tekrar seni hedefe ulaştırır ;)" },
   waehle_uebung: { de: "Wähle eine Übung.", it: "Scegli un esercizio.", es: "Elige un ejercicio.", sq: "Zgjidh një ushtrim.", sr: "Izaberi vežbu.", tr: "Bir alıştırma seç." },
   klasse2: { de: "2. Klasse", it: "2ª classe", es: "2.º curso", sq: "Klasa 2", sr: "2. razred", tr: "2. sınıf" },

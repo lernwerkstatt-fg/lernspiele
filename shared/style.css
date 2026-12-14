@@ -92,6 +92,6 @@ main h1 { clear: both; }
 @media (max-width: 480px) {
   .kopf { gap: .7rem; }
   .titelbild { width: 115px; }
-  .kopf-text h1 { font-size: 1.6rem; }
+  .kopf-text h1 { font-size: 1.3rem; }
   .begruessung { font-size: 1.05rem; padding: .6rem .8rem; }
 }
