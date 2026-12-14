@@ -87,3 +87,76 @@ function balken(zeilen) {
   const breite = links + max * einheit + rechts, hoehe = 2 * rand + zeilen.length * hoeheZeile - 12;
   return svgBox(breite, hoehe, s, t("aria_balken") + ": " + zeilen.map((z) => `${z.links} ${z.rechts}`).join(", "));
 }
+
+// ---------- Zehnerstangen und Einerwürfel (Zehnersystem-Holz, Zahlen bis 100) ----------
+// plus: a blau, b rot daneben. minus: a blau, b davon durchgestrichen (ohne Übertrag).
+function zehnerHolz(a, b, art) {
+  const w = 16, rand = 12, luecke = 6, gruppe = 22, hoehe = 2 * rand + 10 * w;
+  let x = rand, s = "";
+  const kreuz = (cx, cy, d) =>
+    `<path d="M${cx - d} ${cy - d}L${cx + d} ${cy + d}M${cx + d} ${cy - d}L${cx - d} ${cy + d}" stroke="${ROT}" stroke-width="4" stroke-linecap="round"/>`;
+  const stange = (farbe, weg) => {
+    let t = "";
+    for (let i = 0; i < 10; i++)
+      t += `<rect x="${x}" y="${rand + i * w}" width="${w}" height="${w}" fill="${weg ? "#dfe9f7" : farbe}" stroke="${LINIE}" stroke-width="1.2"/>`;
+    if (weg) t += `<line x1="${x - 3}" y1="${rand + 5 * w + 40}" x2="${x + w + 3}" y2="${rand + 5 * w - 40}" stroke="${ROT}" stroke-width="4" stroke-linecap="round"/>`;
+    x += w + luecke;
+    return t;
+  };
+  // Einerwürfel in Spalten zu 5, von unten nach oben
+  const wuerfel = (n, farbe, weg = 0) => {
+    let t = "";
+    for (let i = 0; i < n; i++) {
+      const sp = Math.floor(i / 5), z = i % 5;
+      const wx = x + sp * (w + 4), wy = hoehe - rand - (z + 1) * (w + 4) + 4;
+      const istWeg = i >= n - weg;
+      t += `<rect x="${wx}" y="${wy}" width="${w}" height="${w}" rx="2" fill="${istWeg ? "#dfe9f7" : farbe}" stroke="${LINIE}" stroke-width="1.2"/>`;
+      if (istWeg) t += kreuz(wx + w / 2, wy + w / 2, w * 0.4);
+    }
+    if (n) x += Math.ceil(n / 5) * (w + 4) + luecke;
+    return t;
+  };
+  const az = Math.floor(a / 10), ae = a % 10, bz = Math.floor(b / 10), be = b % 10;
+  if (art === "plus") {
+    for (let i = 0; i < az; i++) s += stange(BLAU);
+    s += wuerfel(ae, BLAU);
+    x += gruppe;
+    for (let i = 0; i < bz; i++) s += stange(ROT);
+    s += wuerfel(be, ROT);
+  } else {
+    for (let i = 0; i < az; i++) s += stange(BLAU, i >= az - bz);
+    s += wuerfel(ae, BLAU, be);
+  }
+  const breite = x - luecke + rand;
+  const text = t(art === "plus" ? "holz_plus" : "holz_minus", { a, b });
+  return svgBox(breite, hoehe, s, `${t("aria_holz")}: ${a} ${art === "plus" ? "+" : "−"} ${b}`) + notiz(text);
+}
+
+// ---------- Rechenstrich (ohne Massstab, Sprünge als Bögen) ----------
+// start: Startzahl, schritte: z. B. [200, 50] oder [-200, -30].
+// verstecke: "ende" → letzte Zahl als «?»; "boegen" → Sprungweiten als «?» (Ergänzen).
+function rechenstrich(start, schritte, verstecke = "ende", textSchluessel = "strich_text") {
+  const zahlen = [start];
+  schritte.forEach((d) => zahlen.push(zahlen[zahlen.length - 1] + d));
+  const max = Math.max(...schritte.map(Math.abs));
+  const weiten = schritte.map((d) => 90 + 110 * Math.sqrt(Math.abs(d) / max));
+  const rand = 50, breite = 2 * rand + weiten.reduce((s, w) => s + w, 0), linieY = 110;
+  const minus = schritte[0] < 0;
+  const xs = [minus ? breite - rand : rand];
+  weiten.forEach((w) => xs.push(xs[xs.length - 1] + (minus ? -w : w)));
+  let s = `<line x1="${rand - 25}" y1="${linieY}" x2="${breite - rand + 25}" y2="${linieY}" stroke="${LINIE}" stroke-width="3"/>`;
+  schritte.forEach((d, i) => {
+    const x1 = xs[i], x2 = xs[i + 1], mitte = (x1 + x2) / 2, hoch = 70;
+    s += `<path d="M${x1} ${linieY} Q${mitte} ${linieY - hoch} ${x2} ${linieY}" fill="none" stroke="${minus ? ROT : GRUEN}" stroke-width="3"/>`;
+    const r = minus ? 1 : -1; // Pfeilspitze am Ende des Bogens
+    s += `<path d="M${x2} ${linieY}l${12 * r} -4M${x2} ${linieY}l${3 * r} -12" fill="none" stroke="${minus ? ROT : GRUEN}" stroke-width="3" stroke-linecap="round"/>`;
+    const label = verstecke === "boegen" ? "?" : (d > 0 ? "+" : "−") + Math.abs(d);
+    s += `<text x="${mitte}" y="${linieY - hoch / 2 - 8}" font-size="20" font-weight="700" text-anchor="middle" fill="${minus ? "#c2422c" : "#1e7a34"}">${label}</text>`;
+  });
+  zahlen.forEach((z, i) => {
+    const zeige = !(verstecke === "ende" && i === zahlen.length - 1);
+    s += `<line x1="${xs[i]}" y1="${linieY - 9}" x2="${xs[i]}" y2="${linieY + 9}" stroke="${LINIE}" stroke-width="3"/>`;
+    s += `<text x="${xs[i]}" y="${linieY + 34}" font-size="20" font-weight="700" text-anchor="middle" fill="${zeige ? "#2b2b2b" : "#c2571a"}">${zeige ? z : "?"}</text>`;
+  });
+  return svgBox(breite, linieY + 48, s, t("aria_strich")) + notiz(t(textSchluessel));
+}
