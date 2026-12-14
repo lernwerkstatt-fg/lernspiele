@@ -49,7 +49,7 @@ const TEXTE = {
   // ---------- Startseite ----------
   // «Lernwerkstatt» ist ein Name und bleibt in allen Sprachen gleich (auch nicht kyrillisch)
   lernspiele: { de: "Lernwerkstatt" },
-  begruessung: { de: "Willkommen in meiner Mathe-Lernwerkstatt! Geduld und Wiederholung bringen dich ans Ziel ;)", it: "Benvenuto nel mio laboratorio di matematica! Pazienza e ripetizione ti portano al traguardo ;)", es: "¡Bienvenido a mi taller de matemáticas! La paciencia y la repetición te llevan a la meta ;)", sq: "Mirë se vjen në punëtorinë time të matematikës! Durimi dhe përsëritja të çojnë te qëllimi ;)", sr: "Dobro došao u moju matematičku radionicu! Strpljenje i ponavljanje vode te do cilja ;)", tr: "Matematik atölyeme hoş geldin! Sabır ve tekrar seni hedefe ulaştırır ;)" },
+  begruessung: { de: "Willkommen in meiner Lernwerkstatt! Geduld und Wiederholung bringen dich ans Ziel ;)", it: "Benvenuto nel mio laboratorio di apprendimento! Pazienza e ripetizione ti portano al traguardo ;)", es: "¡Bienvenido a mi taller de aprendizaje! La paciencia y la repetición te llevan a la meta ;)", sq: "Mirë se vjen në punëtorinë time të të nxënit! Durimi dhe përsëritja të çojnë te qëllimi ;)", sr: "Dobro došao u moju radionicu za učenje! Strpljenje i ponavljanje vode te do cilja ;)", tr: "Öğrenme atölyeme hoş geldin! Sabır ve tekrar seni hedefe ulaştırır ;)" },
   waehle_uebung: { de: "Wähle eine Übung.", it: "Scegli un esercizio.", es: "Elige un ejercicio.", sq: "Zgjidh një ushtrim.", sr: "Izaberi vežbu.", tr: "Bir alıştırma seç." },
   klasse2: { de: "2. Klasse", it: "2ª classe", es: "2.º curso", sq: "Klasa 2", sr: "2. razred", tr: "2. sınıf" },
   klasse4: { de: "4. Klasse", it: "4ª classe", es: "4.º curso", sq: "Klasa 4", sr: "4. razred", tr: "4. sınıf" },
@@ -452,7 +452,7 @@ const BOSNISCH = {
   andere_stufe: "Izaberi drugi nivo",
   ja: "Da",
   nein: "Ne",
-  begruessung: "Dobro došli u moju matematičku radionicu! Strpljenje i ponavljanje vode do cilja ;)",
+  begruessung: "Dobro došli u moju radionicu za učenje! Strpljenje i ponavljanje vode do cilja ;)",
   waehle_uebung: "Izaberi vježbu.",
   klasse2: "2. razred",
   klasse4: "4. razred",
