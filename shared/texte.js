@@ -433,6 +433,10 @@ const TEXTE = {
 
   // ---------- Addieren und Subtrahieren (4. Klasse) ----------
   addsub: { de: "Addieren und Subtrahieren", it: "Addizione e sottrazione", es: "Sumar y restar", sq: "Mbledhja dhe zbritja", sr: "Sabiranje i oduzimanje", tr: "Toplama ve çıkarma" },
+  addieren: { de: "Addieren", it: "Addizione", es: "Sumar", sq: "Mbledhja", sr: "Sabiranje", tr: "Toplama" },
+  subtrahieren: { de: "Subtrahieren", it: "Sottrazione", es: "Restar", sq: "Zbritja", sr: "Oduzimanje", tr: "Çıkarma" },
+  as2_info_minus: { de: "Kleine Aufgabe, grosse Aufgabe: 12 − 5 → 120 − 50 → 1200 − 500", it: "Calcolo piccolo, calcolo grande: 12 − 5 → 120 − 50 → 1200 − 500", es: "Cuenta pequeña, cuenta grande: 12 − 5 → 120 − 50 → 1200 − 500", sq: "Detyrë e vogël, detyrë e madhe: 12 − 5 → 120 − 50 → 1200 − 500", sr: "Mali zadatak, veliki zadatak: 12 − 5 → 120 − 50 → 1200 − 500", tr: "Küçük işlem, büyük işlem: 12 − 5 → 120 − 50 → 1200 − 500" },
+  as3_info_minus: { de: "Mit dem Rechenstrich bis 10 000, 1000 minus eine Zahl", it: "Con la linea dei numeri fino a 10 000, 1000 meno un numero", es: "Con la recta de cálculo hasta 10 000, 1000 menos un número", sq: "Me vijën e llogaritjes deri në 10 000, 1000 minus një numër", sr: "Sa računskom crtom do 10 000, 1000 minus neki broj", tr: "Hesap çizgisiyle 10 000'e kadar, 1000 eksi bir sayı" },
   as_so_gehts: {
     de: "<b>So geht's:</b> Die kleine Aufgabe hilft bei der grossen.",
     it: "<b>Ecco come funziona:</b> il calcolo piccolo aiuta con quello grande.",
@@ -672,6 +676,10 @@ const BOSNISCH = {
   zu_mathematik: "Nazad na matematiku",
   nichts_gespeichert: "Tvoji odgovori se nigdje ne čuvaju. Kad zatvoriš stranicu, sve nestaje.",
   addsub: "Sabiranje i oduzimanje",
+  addieren: "Sabiranje",
+  subtrahieren: "Oduzimanje",
+  as2_info_minus: "Mali zadatak, veliki zadatak: 12 − 5 → 120 − 50 → 1200 − 500",
+  as3_info_minus: "Sa računskom crtom do 10 000, 1000 minus neki broj",
   as_so_gehts: "<b>Ovako ide:</b> mali zadatak pomaže kod velikog.",
   as1_info: "Računaj do 100 sa štapićima desetica i kockicama jedinica",
   as2_info: "Mali zadatak, veliki zadatak: 5 + 7 → 50 + 70 → 500 + 700",
