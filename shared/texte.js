@@ -59,6 +59,13 @@ const TEXTE = {
   training: { de: "Einmaleins-Training", it: "Allenamento tabelline", es: "Entrenamiento de tablas", sq: "Stërvitje me tabelën e shumëzimit", sr: "Vežbanje tablice množenja", tr: "Çarpım tablosu alıştırması" },
   proportionalitaet: { de: "Proportionalität", it: "Proporzionalità", es: "Proporcionalidad", sq: "Përpjesëtimi", sr: "Proporcionalnost", tr: "Orantı" },
 
+  // ---------- Fächer und Klassen (Startseite, Fachseite, Klassenseiten) ----------
+  mathematik: { de: "Mathematik", it: "Matematica", es: "Matemáticas", sq: "Matematikë", sr: "Matematika", tr: "Matematik" },
+  waehle_fach: { de: "Wähle ein Fach.", it: "Scegli una materia.", es: "Elige una asignatura.", sq: "Zgjidh një lëndë.", sr: "Izaberi predmet.", tr: "Bir ders seç." },
+  waehle_klasse: { de: "Wähle deine Klasse.", it: "Scegli la tua classe.", es: "Elige tu curso.", sq: "Zgjidh klasën tënde.", sr: "Izaberi svoj razred.", tr: "Sınıfını seç." },
+  zur_startseite: { de: "Zurück zur Startseite", it: "Torna alla pagina iniziale", es: "Volver a la página de inicio", sq: "Kthehu te faqja kryesore", sr: "Nazad na početnu stranu", tr: "Ana sayfaya dön" },
+  zu_mathematik: { de: "Zurück zu Mathematik", it: "Torna a Matematica", es: "Volver a Matemáticas", sq: "Kthehu te Matematika", sr: "Nazad na matematiku", tr: "Matematiğe dön" },
+
   // ---------- Bildhilfen (shared/bilder.js) ----------
   aria_zwanziger: { de: "Zwanzigerfeld", it: "Campo del venti", es: "Campo de veinte", sq: "Fusha e njëzetës", sr: "Polje do 20", tr: "Yirmilik tablo" },
   aria_punktefeld: { de: "Punktefeld", it: "Campo di punti", es: "Campo de puntos", sq: "Fushë me pika", sr: "Polje sa tačkama", tr: "Nokta tablosu" },
@@ -618,6 +625,11 @@ const BOSNISCH = {
   drucken: "🖨️ Odštampaj procjenu",
   neue_pruefung: "Novi test",
   zur_uebersicht_kurz: "Na pregled",
+  mathematik: "Matematika",
+  waehle_fach: "Izaberi predmet.",
+  waehle_klasse: "Izaberi svoj razred.",
+  zur_startseite: "Nazad na početnu stranicu",
+  zu_mathematik: "Nazad na matematiku",
   nichts_gespeichert: "Tvoji odgovori se nigdje ne čuvaju. Kad zatvoriš stranicu, sve nestaje.",
 };
 for (const k in BOSNISCH) TEXTE[k].bs = BOSNISCH[k];

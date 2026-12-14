@@ -2,31 +2,10 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-t="rechnen20">Rechnen bis 20</title>
-  <link rel="stylesheet" href="../../shared/style.css?v=20261214c">
+  <title>Weiterleitung</title>
+  <!-- Alte Adresse: die Übung liegt jetzt unter mathematik/. Diese Seite leitet weiter. -->
+  <meta http-equiv="refresh" content="0; url=../../mathematik/klasse-2/rechnen-bis-20/index.html">
+  <script>location.replace("../../mathematik/klasse-2/rechnen-bis-20/index.html" + location.search + location.hash);</script>
 </head>
-<body>
-  <main id="app"></main>
-  <script src="../../shared/texte.js?v=20261214c"></script>
-  <script src="../../shared/i18n.js?v=20261214c"></script>
-  <script src="../../shared/quiz.js?v=20261214c"></script>
-  <script src="../../shared/bilder.js?v=20261214c"></script>
-  <script>
-    // Plus und Minus im Zahlenraum bis 20, ohne negative Ergebnisse
-    startQuiz({
-      titel: t("rechnen20"),
-      neueAufgabe() {
-        if (Math.random() < 0.5) {
-          const a = zufall(1, 19), b = zufall(1, 20 - a);
-          return { frage: `${a} + ${b}`, antwort: a + b, hilfe: zwanzigerfeld(a, b, "plus") };
-        }
-        const a = zufall(2, 20), b = zufall(1, a);
-        return { frage: `${a} − ${b}`, antwort: a - b, hilfe: zwanzigerfeld(a, b, "minus") };
-      }
-    });
-  </script>
-<!-- Besucherzähler: GoatCounter (ohne Cookies, keine Personendaten) -->
-<script data-goatcounter="https://lernwerkstatt-fg.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-</body>
+<body><p><a href="../../mathematik/klasse-2/rechnen-bis-20/index.html">Weiter zur Übung</a></p></body>
 </html>
