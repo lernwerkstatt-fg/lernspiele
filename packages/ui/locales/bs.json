@@ -1,0 +1,22 @@
+{
+  "sprache": "Jezik",
+  "hinweis_uebersetzung": "Automatski prijevod: može sadržavati greške.",
+  "zur_uebersicht": "Nazad na pregled",
+  "zu_den_stufen": "Nazad na nivoe",
+  "antwort": "Odgovor",
+  "pruefen": "Provjeri",
+  "aufgabe_von": "Zadatak {n} od {total}",
+  "hilfe_zeigen": "💡 Prikaži pomoć",
+  "hilfe_verstecken": "🙈 Sakrij pomoć",
+  "super_richtig": "Super, tačno! 🎉",
+  "fast_richtig_ist": "Skoro! Tačno je {a}.",
+  "weiter": "Dalje ➜",
+  "geschafft": "Gotovo! 🌟",
+  "x_von_y_richtig": "Tačno: {p} od {n}",
+  "nochmal_spielen": "Igraj ponovo",
+  "andere_stufe": "Izaberi drugi nivo",
+  "zur_startseite": "Nazad na početnu stranicu",
+  "darstellung": "Izgled",
+  "theme_lernwerkstatt": "Standardno",
+  "theme_kontrast": "Visok kontrast"
+}

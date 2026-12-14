@@ -1,0 +1,14 @@
+{
+  "aria_zwanziger": "Yirmilik tablo",
+  "aria_punktefeld": "Nokta tablosu",
+  "aria_bruch": "Kesir şeridi",
+  "aria_balken": "Şerit modeli",
+  "zf_plus": "<span class=\"f-blau\">{a} mavi</span> ve <span class=\"f-rot\">{b} kırmızı</span> nokta. Toplam kaç nokta var?",
+  "zf_minus": "<span class=\"f-blau\">{a} noktan</span> var. <span class=\"f-rot\">{b} tanesi gidiyor</span>. Kaç tane kalır?",
+  "holz_plus": "<span class=\"f-blau\">{a}</span> ve <span class=\"f-rot\">{b}</span> ekleniyor. Önce onluk çubukları, sonra birlik küpleri say.",
+  "holz_minus": "<span class=\"f-blau\">{a}</span> var. <span class=\"f-rot\">{b} gidiyor</span> (üstü çizili). Kalanları say.",
+  "strich_text": "Hesap çizgisi: Adım adım hesapla. Önce büyükleri, sonra küçükleri.",
+  "strich_ergaenzen": "Hesap çizgisi: Önce bir sonraki yüzlüğe git. Sonra atlamaları topla.",
+  "aria_holz": "Onluk çubuklar ve birlik küpler",
+  "aria_strich": "Hesap çizgisi"
+}

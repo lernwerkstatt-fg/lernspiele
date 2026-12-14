@@ -1,0 +1,14 @@
+{
+  "aria_zwanziger": "Zwanzigerfeld",
+  "aria_punktefeld": "Punktefeld",
+  "aria_bruch": "Bruchstreifen",
+  "aria_balken": "Balkenbild",
+  "zf_plus": "<span class=\"f-blau\">{a} {a, plural, one {blauer} other {blaue}}</span> und <span class=\"f-rot\">{b} {b, plural, one {roter} other {rote}}</span> Punkte. Wie viele sind es zusammen?",
+  "zf_minus": "Du hast <span class=\"f-blau\">{a} Punkte</span>. <span class=\"f-rot\">{b} {b, plural, one {ist} other {sind}} weg</span>. Wie viele bleiben?",
+  "holz_plus": "<span class=\"f-blau\">{a}</span> und <span class=\"f-rot\">{b}</span> kommen dazu. Zähle zuerst die Zehnerstangen, dann die Einerwürfel.",
+  "holz_minus": "Du hast <span class=\"f-blau\">{a}</span>. <span class=\"f-rot\">{b} sind weg</span> (durchgestrichen). Zähle, was bleibt.",
+  "strich_text": "Rechenstrich: Rechne in Schritten. Zuerst die grossen, dann die kleinen.",
+  "strich_ergaenzen": "Rechenstrich: Gehe zuerst zum nächsten Hunderter. Zähle dann die Sprünge zusammen.",
+  "aria_holz": "Zehnerstangen und Einerwürfel",
+  "aria_strich": "Rechenstrich"
+}

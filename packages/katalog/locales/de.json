@@ -1,0 +1,21 @@
+{
+  "lernspiele": "Lernwerkstatt",
+  "begruessung": "Willkommen in meiner Lernwerkstatt! Geduld und Wiederholung bringen dich ans Ziel ;)",
+  "waehle_fach": "Wähle ein Fach.",
+  "waehle_klasse": "Wähle deine Klasse.",
+  "waehle_uebung": "Wähle eine Übung.",
+  "bald_uebungen": "Hier entstehen bald neue Übungen. Schau später wieder vorbei!",
+  "zu_mathematik": "Zurück zu Mathematik",
+  "mathematik": "Mathematik",
+  "deutsch": "Deutsch",
+  "klasse2": "2. Klasse",
+  "klasse4": "4. Klasse",
+  "klasse6": "6. Klasse",
+  "rechnen20": "Rechnen bis 20",
+  "einmaleins": "Einmaleins",
+  "addieren": "Addieren",
+  "subtrahieren": "Subtrahieren",
+  "training": "Einmaleins-Training",
+  "brueche": "Brüche kürzen",
+  "proportionalitaet": "Proportionalität"
+}

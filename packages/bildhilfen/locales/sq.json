@@ -1,0 +1,14 @@
+{
+  "aria_zwanziger": "Fusha e njëzetës",
+  "aria_punktefeld": "Fushë me pika",
+  "aria_bruch": "Shirit i thyesës",
+  "aria_balken": "Modeli me shirita",
+  "zf_plus": "<span class=\"f-blau\">{a} {a, plural, one {pikë blu} other {pika blu}}</span> dhe <span class=\"f-rot\">{b} {b, plural, one {pikë e kuqe} other {pika të kuqe}}</span>. Sa janë gjithsej?",
+  "zf_minus": "Ke <span class=\"f-blau\">{a} pika</span>. <span class=\"f-rot\">{b} {b, plural, one {hiqet} other {hiqen}}</span>. Sa mbeten?",
+  "holz_plus": "<span class=\"f-blau\">{a}</span> dhe shtohen <span class=\"f-rot\">{b}</span>. Numëro së pari shufrat dhjetëshe, pastaj kubikët.",
+  "holz_minus": "Ke <span class=\"f-blau\">{a}</span>. <span class=\"f-rot\">{b} hiqen</span> (të vizuara). Numëro çfarë mbetet.",
+  "strich_text": "Vija e llogaritjes: llogarit me hapa. Së pari të mëdhenjtë, pastaj të vegjlit.",
+  "strich_ergaenzen": "Vija e llogaritjes: shko së pari te qindëshja tjetër. Pastaj mblidh kërcimet.",
+  "aria_holz": "Shufra dhjetëshe dhe kubikë",
+  "aria_strich": "Vija e llogaritjes"
+}

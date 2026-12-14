@@ -1,0 +1,29 @@
+.fortschritt { color: var(--lw-farbe-text-leise); font-size: 1.1rem; }
+.frage { font-size: 3rem; font-weight: 700; margin: 2rem 0; }
+.frage.mittel { font-size: 2.2rem; margin: 1rem 0; }
+.rueckmeldung { font-size: 1.6rem; min-height: 2.2rem; }
+.gut { color: var(--lw-farbe-erfolg); }
+.nochmal { color: var(--lw-farbe-hinweis); }
+.auswahl { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.erklaerung { font-size: 1.3rem; }
+.erklaerung p {
+  background: var(--lw-farbe-flaeche); border-radius: var(--lw-form-radius); padding: .6rem 1rem;
+  box-shadow: 0 2px 8px var(--lw-farbe-schatten);
+}
+
+/* Aufgaben mit Geschichte und Tabelle */
+.kontext { font-size: 1.3rem; line-height: 1.5; margin: 1rem 0; }
+.kontext p { margin: .5rem 0; }
+.kontext .tipp {
+  color: var(--lw-farbe-text-leise); background: var(--lw-farbe-tipp);
+  border-radius: 10px; padding: .4rem .8rem; display: inline-block;
+}
+.kontext .gross { font-size: 1.6rem; font-weight: 700; }
+.wt { border-collapse: collapse; margin: 1rem auto; background: var(--lw-farbe-flaeche); font-size: 1.3rem; }
+.wt th, .wt td { border: 2px solid var(--lw-farbe-tabelle-rand); padding: .4rem .8rem; min-width: 3.2rem; }
+.wt th { background: var(--lw-farbe-primaer-hell); }
+.wt td.name, .wt th.name { text-align: left; font-weight: 600; }
+.wt .luecke { background: var(--lw-farbe-tipp); color: var(--lw-farbe-hinweis); font-weight: 700; }
+
+/* Stufenmenü */
+.stufe { margin: 0; text-align: center; cursor: pointer; font-family: inherit; }

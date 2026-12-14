@@ -1,0 +1,46 @@
+{
+  "id": "kontrast",
+  "name": "Hoher Kontrast",
+  "basis": "lernwerkstatt",
+  "farbschema": "light",
+  "tokens": {
+    "farbe": {
+      "hintergrund": "#ffffff",
+      "text": "#000000",
+      "text-leise": "#222222",
+      "primaer": "#0033a0",
+      "primaer-hell": "#dde6ff",
+      "erfolg": "#005a1e",
+      "hinweis": "#8a2b00",
+      "fehler": "#a00000",
+      "tipp": "#fff200",
+      "tipp-rand": "#000000",
+      "tipp-stark": "#ffd400",
+      "tipp-text": "#000000",
+      "rand": "#000000",
+      "tabelle-rand": "#000000",
+      "schatten": "rgba(0, 0, 0, 0)",
+      "blase-rand": "#000000"
+    },
+    "bild": {
+      "blau": "#1f63d6",
+      "rot": "#d7261e",
+      "gruen": "#13a538",
+      "orange": "#ff8c00",
+      "linie": "#000000",
+      "rahmen": "#000000",
+      "teil": "#000000",
+      "kontur": "#000000",
+      "schrift": "#000000",
+      "frage": "#8a2b00",
+      "minus": "#a00000",
+      "plus": "#005a1e",
+      "text-blau": "#0033a0",
+      "text-rot": "#a00000",
+      "text-orange": "#8a2b00"
+    },
+    "form": {
+      "rand-dick": "4px"
+    }
+  }
+}

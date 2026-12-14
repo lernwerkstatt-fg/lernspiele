@@ -1,2 +1,6 @@
+node_modules/
+dist/
+.turbo/
+.wrangler/
 .DS_Store
 Thumbs.db

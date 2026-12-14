@@ -1,0 +1,14 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "ui": "stream",
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "inputs": ["src/**", "public/**", "locales/**", "package.json", "$TURBO_ROOT$/packages/**/src/**", "$TURBO_ROOT$/packages/**/styles/**", "$TURBO_ROOT$/packages/**/locales/**", "$TURBO_ROOT$/packages/**/*.json"],
+      "outputs": ["dist/**"]
+    },
+    "test": {
+      "outputs": []
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "sprache": "Dil",
+  "hinweis_uebersetzung": "Otomatik çeviri: hatalar içerebilir.",
+  "zur_uebersicht": "Ana sayfaya dön",
+  "zu_den_stufen": "Seviyelere dön",
+  "antwort": "Cevap",
+  "pruefen": "Kontrol et",
+  "aufgabe_von": "Soru {n} / {total}",
+  "hilfe_zeigen": "💡 Yardımı göster",
+  "hilfe_verstecken": "🙈 Yardımı gizle",
+  "super_richtig": "Süper, doğru! 🎉",
+  "fast_richtig_ist": "Az kaldı! Doğru cevap: {a}.",
+  "weiter": "Devam ➜",
+  "geschafft": "Başardın! 🌟",
+  "x_von_y_richtig": "{n} sorudan {p} doğru",
+  "nochmal_spielen": "Tekrar oyna",
+  "andere_stufe": "Başka seviye seç",
+  "zur_startseite": "Ana sayfaya dön",
+  "darstellung": "Görünüm",
+  "theme_lernwerkstatt": "Standart",
+  "theme_kontrast": "Yüksek kontrast"
+}

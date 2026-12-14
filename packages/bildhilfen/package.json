@@ -1,0 +1,11 @@
+{
+  "name": "@lernwerkstatt/bildhilfen",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Bildhilfen als SVG (Zwanzigerfeld, Punktefeld, Bruchstreifen, Balken, Zehnersystem-Holz, Rechenstrich).",
+  "exports": { ".": "./src/index.js", "./styles.css": "./styles/bildhilfen.css" },
+  "lernwerkstatt": { "namespace": "bildhilfen" },
+  "dependencies": { "@lernwerkstatt/i18n": "*" },
+  "scripts": { "test": "node --test" }
+}

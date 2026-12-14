@@ -1,0 +1,86 @@
+{
+  "$schema": "./katalog.schema.json",
+  "startseite": {
+    "titel": "lernspiele",
+    "begruessung": "begruessung",
+    "bild": "bilder/titelbild.png",
+    "aufforderung": "waehle_fach"
+  },
+  "faecher": [
+    {
+      "id": "mathematik",
+      "titel": "mathematik",
+      "symbol": "🔢",
+      "app": "@lernwerkstatt/app-mathematik",
+      "zurueck": "zu_mathematik",
+      "klassen": [
+        {
+          "id": "klasse-2",
+          "titel": "klasse2",
+          "symbol": "2️⃣",
+          "uebungen": [
+            {
+              "id": "rechnen-bis-20",
+              "titel": "rechnen20",
+              "symbol": "➕"
+            }
+          ]
+        },
+        {
+          "id": "klasse-4",
+          "titel": "klasse4",
+          "symbol": "4️⃣",
+          "uebungen": [
+            {
+              "id": "einmaleins",
+              "titel": "einmaleins",
+              "symbol": "✖️"
+            },
+            {
+              "id": "addieren",
+              "titel": "addieren",
+              "symbol": "➕"
+            },
+            {
+              "id": "subtrahieren",
+              "titel": "subtrahieren",
+              "symbol": "➖"
+            }
+          ]
+        },
+        {
+          "id": "klasse-6",
+          "titel": "klasse6",
+          "symbol": "6️⃣",
+          "uebungen": [
+            {
+              "id": "einmaleins",
+              "titel": "training",
+              "symbol": "✖️"
+            },
+            {
+              "id": "brueche-kuerzen",
+              "titel": "brueche",
+              "symbol": "🍕"
+            },
+            {
+              "id": "proportionalitaet",
+              "titel": "proportionalitaet",
+              "symbol": "🚲",
+              "seiten": {
+                "pruefung": "pruefung_titel"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deutsch",
+      "titel": "deutsch",
+      "symbol": "📖",
+      "hinweis": "bald_uebungen",
+      "klassen": []
+    }
+  ]
+}

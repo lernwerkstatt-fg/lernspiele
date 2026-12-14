@@ -1,0 +1,18 @@
+{
+  "name": "@lernwerkstatt/app-mathematik",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Übungen im Fach Mathematik. Jede Datei src/<klasse>/<uebung>/<seite>.js wird eine Seite.",
+  "lernwerkstatt": { "rolle": "fach", "fach": "mathematik", "namespace": "mathematik" },
+  "scripts": { "build": "lw-build", "dev": "lw-build --dev", "test": "node --test" },
+  "dependencies": {
+    "@lernwerkstatt/bildhilfen": "*",
+    "@lernwerkstatt/build": "*",
+    "@lernwerkstatt/config": "*",
+    "@lernwerkstatt/i18n": "*",
+    "@lernwerkstatt/katalog": "*",
+    "@lernwerkstatt/quiz-engine": "*",
+    "@lernwerkstatt/ui": "*"
+  }
+}

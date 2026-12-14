@@ -1,0 +1,13 @@
+{
+  "name": "@lernwerkstatt/theme-core",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Macht aus Theme-Paketen CSS-Variablen und wählt das Theme im Browser.",
+  "exports": { ".": "./src/index.js", "./css": "./src/css.js" },
+  "scripts": { "test": "node --test" },
+  "devDependencies": {
+    "@lernwerkstatt/theme-lernwerkstatt": "*",
+    "@lernwerkstatt/theme-kontrast": "*"
+  }
+}

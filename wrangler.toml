@@ -1,0 +1,5 @@
+# Cloudflare Pages: statische Seite aus dist/ (wird mit «npm run build» erzeugt).
+# Im Cloudflare-Dashboard: Build command «npm run build», Build output directory «dist».
+name = "lernwerkstatt"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "dist"

@@ -1,0 +1,21 @@
+{
+  "lernspiele": "Lernwerkstatt",
+  "begruessung": "Benvenuto nel mio laboratorio di apprendimento! Pazienza e ripetizione ti portano al traguardo ;)",
+  "waehle_fach": "Scegli una materia.",
+  "waehle_klasse": "Scegli la tua classe.",
+  "waehle_uebung": "Scegli un esercizio.",
+  "bald_uebungen": "Presto qui ci saranno nuovi esercizi. Torna più tardi!",
+  "zu_mathematik": "Torna a Matematica",
+  "mathematik": "Matematica",
+  "deutsch": "Tedesco",
+  "klasse2": "2ª classe",
+  "klasse4": "4ª classe",
+  "klasse6": "6ª classe",
+  "rechnen20": "Calcolare fino a 20",
+  "einmaleins": "Tabelline",
+  "addieren": "Addizione",
+  "subtrahieren": "Sottrazione",
+  "training": "Allenamento tabelline",
+  "brueche": "Semplificare le frazioni",
+  "proportionalitaet": "Proporzionalità"
+}

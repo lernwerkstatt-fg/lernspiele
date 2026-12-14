@@ -1,0 +1,21 @@
+{
+  "lernspiele": "Lernwerkstatt",
+  "begruessung": "Öğrenme atölyeme hoş geldin! Sabır ve tekrar seni hedefe ulaştırır ;)",
+  "waehle_fach": "Bir ders seç.",
+  "waehle_klasse": "Sınıfını seç.",
+  "waehle_uebung": "Bir alıştırma seç.",
+  "bald_uebungen": "Yakında burada yeni alıştırmalar olacak. Daha sonra tekrar uğra!",
+  "zu_mathematik": "Matematiğe dön",
+  "mathematik": "Matematik",
+  "deutsch": "Almanca",
+  "klasse2": "2. sınıf",
+  "klasse4": "4. sınıf",
+  "klasse6": "6. sınıf",
+  "rechnen20": "20'ye kadar hesaplama",
+  "einmaleins": "Çarpım tablosu",
+  "addieren": "Toplama",
+  "subtrahieren": "Çıkarma",
+  "training": "Çarpım tablosu alıştırması",
+  "brueche": "Kesirleri sadeleştirme",
+  "proportionalitaet": "Orantı"
+}

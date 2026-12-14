@@ -1,0 +1,7 @@
+{
+  "name": "@lernwerkstatt/theme-lernwerkstatt",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Theme «lernwerkstatt»: nur Design-Tokens (Farben, Schrift, Formen), kein CSS.",
+  "exports": { ".": "./theme.json", "./theme.json": "./theme.json" }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "lernwerkstatt",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Lernwerkstatt: interaktive Übungen für die Primarschule. Monorepo mit Turborepo.",
+  "packageManager": "npm@10.9.9",
+  "engines": { "node": ">=20" },
+  "workspaces": ["apps/*", "packages/*", "packages/themes/*"],
+  "scripts": {
+    "build": "turbo run build && lw-assemble",
+    "test": "turbo run test",
+    "dev": "turbo run build && lw-assemble && npx --yes serve@14 dist -l 8080",
+    "neue-uebung": "node scripts/neue-uebung.mjs"
+  },
+  "devDependencies": {
+    "@lernwerkstatt/build": "*",
+    "turbo": "^2.5.0"
+  }
+}

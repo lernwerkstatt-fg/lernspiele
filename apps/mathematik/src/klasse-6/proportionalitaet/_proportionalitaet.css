@@ -1,0 +1,2 @@
+.pruefung-karte { margin: 1rem 0; background: var(--lw-farbe-erfolg-hell); border: var(--lw-form-rand-dick) solid var(--lw-farbe-erfolg); }
+.pruefung-karte:hover, .pruefung-karte:focus { outline: var(--lw-form-rand-dick) solid var(--lw-farbe-erfolg); }

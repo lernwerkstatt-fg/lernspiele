@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Einstellungen der Lernwerkstatt",
+  "type": "object",
+  "required": ["name", "sprachen", "themes"],
+  "properties": {
+    "name": { "type": "string" },
+    "sprachen": {
+      "type": "object",
+      "required": ["standard", "liste"],
+      "properties": {
+        "standard": { "type": "string", "description": "Sprachcode, auf den fehlende Texte zurückfallen" },
+        "speicherSchluessel": { "type": "string" },
+        "liste": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["code", "name", "intl"],
+            "properties": {
+              "code": { "type": "string", "description": "Kurzcode, auch Dateiname der Sprachdateien (de.json)" },
+              "name": { "type": "string", "description": "Name in der Sprache selbst" },
+              "intl": { "type": "string", "description": "BCP-47-Code für Zahlen, Datum und Mehrzahl-Regeln" },
+              "html": { "type": "string", "description": "Wert für <html lang>, falls anders als code" },
+              "schrift": { "enum": ["latn-cyrl"], "description": "Texte beim Anzeigen in eine andere Schrift umwandeln" },
+              "maschinell": { "type": "boolean", "description": "Hinweis «automatische Übersetzung» zeigen" }
+            }
+          }
+        }
+      }
+    },
+    "themes": {
+      "type": "object",
+      "required": ["standard", "pakete"],
+      "properties": {
+        "standard": { "type": "string" },
+        "speicherSchluessel": { "type": "string" },
+        "pakete": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "statistik": {
+      "type": "object",
+      "properties": { "goatcounter": { "type": "string", "format": "uri" } }
+    },
+    "weiterleitungen": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["von", "nach"],
+        "properties": { "von": { "type": "string" }, "nach": { "type": "string" } }
+      }
+    }
+  }
+}
