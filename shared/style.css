@@ -76,3 +76,22 @@ main h1 { clear: both; }
 .sprachhinweis { margin: .3rem 0 0; font-size: .9rem; color: #777; }
 .unsichtbar { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 @media print { .sprachleiste { display: none; } }
+
+/* Startseite: Titelbild oben links mit Begrüssung */
+.kopf { display: flex; align-items: center; gap: 1.2rem; text-align: left; margin-bottom: 1.2rem; }
+.titelbild { width: 180px; height: auto; flex: 0 0 auto; }
+.kopf-text h1 { margin-top: 0; }
+.begruessung {
+  position: relative; background: #fff; border-radius: 16px; padding: .8rem 1rem; margin: 0;
+  font-size: 1.25rem; line-height: 1.45; box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+.begruessung::before {
+  content: ""; position: absolute; left: -12px; top: 50%; margin-top: -10px;
+  border: 10px solid transparent; border-left: 0; border-right-color: #fff;
+}
+@media (max-width: 480px) {
+  .kopf { gap: .7rem; }
+  .titelbild { width: 115px; }
+  .kopf-text h1 { font-size: 1.6rem; }
+  .begruessung { font-size: 1.05rem; padding: .6rem .8rem; }
+}
