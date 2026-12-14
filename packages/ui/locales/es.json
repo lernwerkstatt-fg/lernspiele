@@ -1,0 +1,22 @@
+{
+  "sprache": "Idioma",
+  "hinweis_uebersetzung": "Traducción automática: puede contener errores.",
+  "zur_uebersicht": "Volver al inicio",
+  "zu_den_stufen": "Volver a los niveles",
+  "antwort": "Respuesta",
+  "pruefen": "Comprobar",
+  "aufgabe_von": "Ejercicio {n} de {total}",
+  "hilfe_zeigen": "💡 Mostrar ayuda",
+  "hilfe_verstecken": "🙈 Ocultar ayuda",
+  "super_richtig": "¡Muy bien, correcto! 🎉",
+  "fast_richtig_ist": "¡Casi! La respuesta correcta es {a}.",
+  "weiter": "Siguiente ➜",
+  "geschafft": "¡Lo lograste! 🌟",
+  "x_von_y_richtig": "{p} de {n} correctas",
+  "nochmal_spielen": "Jugar otra vez",
+  "andere_stufe": "Elegir otro nivel",
+  "zur_startseite": "Volver a la página de inicio",
+  "darstellung": "Apariencia",
+  "theme_lernwerkstatt": "Estándar",
+  "theme_kontrast": "Alto contraste"
+}

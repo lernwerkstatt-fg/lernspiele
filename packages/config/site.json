@@ -1,0 +1,34 @@
+{
+  "$schema": "./site.schema.json",
+  "name": "Lernwerkstatt",
+  "sprachen": {
+    "standard": "de",
+    "speicherSchluessel": "lernspiele-sprache",
+    "liste": [
+      { "code": "de", "name": "Deutsch", "intl": "de-CH" },
+      { "code": "it", "name": "Italiano", "intl": "it-CH", "maschinell": true },
+      { "code": "es", "name": "Español", "intl": "es-ES", "maschinell": true },
+      { "code": "sq", "name": "Shqip", "intl": "sq-AL", "maschinell": true },
+      { "code": "sr", "name": "Српски", "intl": "sr-Cyrl-RS", "html": "sr-Cyrl", "schrift": "latn-cyrl", "maschinell": true },
+      { "code": "bs", "name": "Bosanski", "intl": "bs-Latn-BA", "maschinell": true },
+      { "code": "tr", "name": "Türkçe", "intl": "tr-TR", "maschinell": true }
+    ]
+  },
+  "themes": {
+    "standard": "lernwerkstatt",
+    "speicherSchluessel": "lernspiele-theme",
+    "pakete": ["@lernwerkstatt/theme-lernwerkstatt", "@lernwerkstatt/theme-kontrast"]
+  },
+  "statistik": {
+    "goatcounter": "https://lernwerkstatt-fg.goatcounter.com/count"
+  },
+  "weiterleitungen": [
+    { "von": "klasse-2/rechnen-bis-20/", "nach": "mathematik/klasse-2/rechnen-bis-20/" },
+    { "von": "klasse-4/einmaleins/", "nach": "mathematik/klasse-4/einmaleins/" },
+    { "von": "klasse-6/einmaleins/", "nach": "mathematik/klasse-6/einmaleins/" },
+    { "von": "klasse-6/brueche-kuerzen/", "nach": "mathematik/klasse-6/brueche-kuerzen/" },
+    { "von": "klasse-6/proportionalitaet/", "nach": "mathematik/klasse-6/proportionalitaet/" },
+    { "von": "klasse-6/proportionalitaet/pruefung.html", "nach": "mathematik/klasse-6/proportionalitaet/pruefung.html" },
+    { "von": "mathematik/klasse-4/addieren-subtrahieren/", "nach": "mathematik/klasse-4/" }
+  ]
+}

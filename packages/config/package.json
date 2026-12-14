@@ -1,0 +1,8 @@
+{
+  "name": "@lernwerkstatt/config",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Einstellungen der ganzen Seite: Sprachen, Themes, Statistik, Weiterleitungen.",
+  "exports": { ".": "./index.js", "./site.json": "./site.json" }
+}

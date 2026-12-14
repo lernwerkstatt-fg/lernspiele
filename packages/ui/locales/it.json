@@ -1,0 +1,22 @@
+{
+  "sprache": "Lingua",
+  "hinweis_uebersetzung": "Traduzione automatica: può contenere errori.",
+  "zur_uebersicht": "Torna alla panoramica",
+  "zu_den_stufen": "Torna ai livelli",
+  "antwort": "Risposta",
+  "pruefen": "Controlla",
+  "aufgabe_von": "Esercizio {n} di {total}",
+  "hilfe_zeigen": "💡 Mostra aiuto",
+  "hilfe_verstecken": "🙈 Nascondi aiuto",
+  "super_richtig": "Bravo, giusto! 🎉",
+  "fast_richtig_ist": "Quasi! La risposta giusta è {a}.",
+  "weiter": "Avanti ➜",
+  "geschafft": "Ce l'hai fatta! 🌟",
+  "x_von_y_richtig": "{p} su {n} giuste",
+  "nochmal_spielen": "Gioca ancora",
+  "andere_stufe": "Scegli un altro livello",
+  "zur_startseite": "Torna alla pagina iniziale",
+  "darstellung": "Aspetto",
+  "theme_lernwerkstatt": "Standard",
+  "theme_kontrast": "Contrasto elevato"
+}

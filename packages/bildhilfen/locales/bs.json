@@ -1,0 +1,14 @@
+{
+  "aria_zwanziger": "Polje do 20",
+  "aria_punktefeld": "Polje sa tačkama",
+  "aria_bruch": "Traka razlomka",
+  "aria_balken": "Model sa trakama",
+  "zf_plus": "<span class=\"f-blau\">{a} {a, plural, one {plava tačka} few {plave tačke} other {plavih tačaka}}</span> i <span class=\"f-rot\">{b} {b, plural, one {crvena tačka} few {crvene tačke} other {crvenih tačaka}}</span>. Koliko ih je ukupno?",
+  "zf_minus": "Imaš <span class=\"f-blau\">{a} {a, plural, one {tačka} few {tačke} other {tačaka}}</span>. <span class=\"f-rot\">Uklanjamo {b}</span>. Koliko ih ostaje?",
+  "holz_plus": "<span class=\"f-blau\">{a}</span> i dodaje se <span class=\"f-rot\">{b}</span>. Prvo broji desetice, onda jedinice.",
+  "holz_minus": "Imaš <span class=\"f-blau\">{a}</span>. <span class=\"f-rot\">Uklanjamo {b}</span> (precrtano). Izbroj šta ostaje.",
+  "strich_text": "Računska crta: računaj u koracima. Prvo velike, onda male.",
+  "strich_ergaenzen": "Računska crta: prvo idi do sljedeće stotine. Onda saberi skokove.",
+  "aria_holz": "Desetice i jedinice",
+  "aria_strich": "Računska crta"
+}

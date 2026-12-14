@@ -1,0 +1,17 @@
+{
+  "name": "@lernwerkstatt/build",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Build-Werkzeug: baut eine App (Seiten aus dem Katalog, Sprachdateien, Themes) und setzt alle Apps zur fertigen Seite zusammen.",
+  "bin": { "lw-build": "./bin/lw-build.mjs", "lw-assemble": "./bin/lw-assemble.mjs" },
+  "exports": { ".": "./src/index.js" },
+  "dependencies": {
+    "esbuild": "^0.25.0",
+    "@lernwerkstatt/config": "*",
+    "@lernwerkstatt/katalog": "*",
+    "@lernwerkstatt/i18n": "*",
+    "@lernwerkstatt/theme-core": "*"
+  },
+  "scripts": { "test": "node --test" }
+}

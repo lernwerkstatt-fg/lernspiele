@@ -1,0 +1,47 @@
+.start { margin: 0; text-align: center; cursor: pointer; font-family: inherit; }
+.start:hover, .start:focus { outline: var(--lw-form-rand-dick) solid var(--lw-farbe-primaer); }
+.weissnicht { font-size: 1.1rem; background: var(--lw-farbe-flaeche); color: var(--lw-farbe-text-leise); border: 2px solid var(--lw-farbe-rand); }
+.balken-fortschritt { height: 12px; background: var(--lw-farbe-spur); border-radius: 6px; overflow: hidden; margin: .4rem auto 1rem; max-width: 420px; }
+.balken-fortschritt div { height: 100%; background: var(--lw-farbe-primaer); border-radius: 6px; }
+.balken-fortschritt.gross { height: 22px; border-radius: 11px; }
+.balken-fortschritt.gross div { background: var(--lw-farbe-erfolg); }
+.lob { font-size: 1.4rem; }
+.block {
+  text-align: left; background: var(--lw-farbe-flaeche); border-radius: var(--lw-form-radius-gross);
+  padding: .8rem 1.2rem; margin: 1rem 0; box-shadow: 0 2px 8px var(--lw-farbe-schatten); font-size: 1.2rem;
+}
+.block h2 { margin: .3rem 0 .6rem; font-size: 1.5rem; }
+.gut-block { border-left: 8px solid var(--lw-farbe-erfolg); }
+.ueben-block { border-left: 8px solid var(--lw-farbe-warnung); }
+.uebung { border-top: 1px solid var(--lw-farbe-rand-leise); padding: .4rem 0; }
+.uebung p { margin: .3rem 0; }
+.ueben-link {
+  display: inline-block; margin: .3rem 0 .5rem; padding: .4rem .9rem; border-radius: 10px; text-decoration: none;
+  background: var(--lw-farbe-primaer); color: var(--lw-farbe-auf-primaer);
+}
+.statistik { width: 100%; border-collapse: collapse; }
+.statistik th { text-align: left; font-weight: 600; padding: .35rem .5rem .35rem 0; }
+.statistik td { padding: .35rem .3rem; }
+.statistik .zahl { white-space: nowrap; text-align: right; }
+.statistik .bar { width: 40%; }
+.statistik .bar div { height: 16px; border-radius: 8px; min-width: 4px; }
+.statistik .gut .bar div { background: var(--lw-farbe-erfolg); }
+.statistik .fast .bar div { background: var(--lw-farbe-warnung); }
+.statistik .ueben .bar div { background: var(--lw-farbe-fehler); }
+.legende, .hinweis { color: var(--lw-farbe-text-leise); font-size: 1rem; }
+.alle summary { cursor: pointer; font-weight: 700; font-size: 1.3rem; }
+.rueckblick { border-top: 1px solid var(--lw-farbe-rand-leise); padding: .5rem 0; }
+.rueckblick p { margin: .3rem 0; }
+.r-falsch { background: var(--lw-farbe-fehler-hell); }
+.kontext.klein { font-size: 1rem; }
+.kontext.klein .wt { font-size: 1rem; margin: .4rem 0; }
+.erkl { background: var(--lw-farbe-tipp); border-radius: 10px; padding: .3rem .7rem; }
+.nur-druck { display: none; }
+@media print {
+  body { background: var(--lw-farbe-flaeche); padding: 0; }
+  .nicht-druck, .zurueck { display: none !important; }
+  .nur-druck { display: block; text-align: left; }
+  .block { box-shadow: none; border: 1px solid var(--lw-farbe-rand); break-inside: avoid; }
+  .rueckblick { break-inside: avoid; }
+  .balken-fortschritt div, .statistik .bar div { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

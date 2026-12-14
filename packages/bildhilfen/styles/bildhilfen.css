@@ -1,0 +1,17 @@
+/* Bildhilfen: zuschaltbar mit «Hilfe zeigen» */
+.hilfe-knopf {
+  font-size: 1.2rem; padding: .4rem 1rem; font-family: inherit;
+  background: var(--lw-farbe-tipp); color: var(--lw-farbe-tipp-text); border: 2px solid var(--lw-farbe-tipp-rand);
+}
+.hilfe-knopf:hover, .hilfe-knopf:focus { background: var(--lw-farbe-tipp-stark); }
+.hilfe {
+  background: var(--lw-farbe-flaeche); border-radius: var(--lw-form-radius-gross); padding: .8rem; margin: .6rem auto;
+  box-shadow: 0 2px 8px var(--lw-farbe-schatten); max-width: 100%; overflow-x: auto;
+}
+.hilfe svg.bild { max-width: 100%; height: auto; display: block; margin: .4rem auto; }
+.bild-text { font-size: 1.2rem; margin: .4rem 0; line-height: 1.4; }
+.bild-reihe { font-size: 1.6rem; line-height: 1.7; }
+.f-blau { color: var(--lw-bild-text-blau); font-weight: 700; }
+.f-rot { color: var(--lw-bild-text-rot); font-weight: 700; }
+.f-orange { color: var(--lw-bild-text-orange); font-weight: 700; }
+.f-frage { color: var(--lw-bild-frage); font-weight: 700; }

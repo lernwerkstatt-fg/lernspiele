@@ -1,0 +1,16 @@
+{
+  "name": "@lernwerkstatt/app-portal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Startseite, Fach- und Klassenseiten. Alles wird aus dem Katalog gebaut.",
+  "lernwerkstatt": { "rolle": "portal" },
+  "scripts": { "build": "lw-build", "dev": "lw-build --dev" },
+  "dependencies": {
+    "@lernwerkstatt/build": "*",
+    "@lernwerkstatt/config": "*",
+    "@lernwerkstatt/i18n": "*",
+    "@lernwerkstatt/katalog": "*",
+    "@lernwerkstatt/ui": "*"
+  }
+}

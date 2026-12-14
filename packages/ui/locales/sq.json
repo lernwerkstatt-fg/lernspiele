@@ -1,0 +1,22 @@
+{
+  "sprache": "Gjuha",
+  "hinweis_uebersetzung": "Përkthim automatik: mund të ketë gabime.",
+  "zur_uebersicht": "Kthehu te përmbledhja",
+  "zu_den_stufen": "Kthehu te nivelet",
+  "antwort": "Përgjigjja",
+  "pruefen": "Kontrollo",
+  "aufgabe_von": "Detyra {n} nga {total}",
+  "hilfe_zeigen": "💡 Shfaq ndihmën",
+  "hilfe_verstecken": "🙈 Fshih ndihmën",
+  "super_richtig": "Shumë mirë, saktë! 🎉",
+  "fast_richtig_ist": "Pothuajse! Përgjigjja e saktë është {a}.",
+  "weiter": "Vazhdo ➜",
+  "geschafft": "Ia dole! 🌟",
+  "x_von_y_richtig": "{p} nga {n} të sakta",
+  "nochmal_spielen": "Luaj përsëri",
+  "andere_stufe": "Zgjidh një nivel tjetër",
+  "zur_startseite": "Kthehu te faqja kryesore",
+  "darstellung": "Pamja",
+  "theme_lernwerkstatt": "Standard",
+  "theme_kontrast": "Kontrast i lartë"
+}

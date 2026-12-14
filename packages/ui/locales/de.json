@@ -1,0 +1,22 @@
+{
+  "sprache": "Sprache",
+  "hinweis_uebersetzung": "",
+  "zur_uebersicht": "Zurück zur Übersicht",
+  "zu_den_stufen": "Zurück zu den Stufen",
+  "antwort": "Antwort",
+  "pruefen": "Prüfen",
+  "aufgabe_von": "Aufgabe {n} von {total}",
+  "hilfe_zeigen": "💡 Hilfe zeigen",
+  "hilfe_verstecken": "🙈 Hilfe verstecken",
+  "super_richtig": "Super, richtig! 🎉",
+  "fast_richtig_ist": "Fast! Richtig ist {a}.",
+  "weiter": "Weiter ➜",
+  "geschafft": "Geschafft! 🌟",
+  "x_von_y_richtig": "{p} von {n} richtig",
+  "nochmal_spielen": "Nochmal spielen",
+  "andere_stufe": "Andere Stufe wählen",
+  "zur_startseite": "Zurück zur Startseite",
+  "darstellung": "Darstellung",
+  "theme_lernwerkstatt": "Standard",
+  "theme_kontrast": "Hoher Kontrast"
+}

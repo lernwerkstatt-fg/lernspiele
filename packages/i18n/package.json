@@ -1,0 +1,9 @@
+{
+  "name": "@lernwerkstatt/i18n",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Mehrsprachigkeit: ICU-Texte, CLDR-Mehrzahl, Schrift-Umwandlung. Keine Sprache fest eingebaut.",
+  "exports": { ".": "./src/index.js" },
+  "scripts": { "test": "node --test" }
+}

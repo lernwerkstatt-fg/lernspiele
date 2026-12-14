@@ -1,0 +1,13 @@
+{
+  "name": "@lernwerkstatt/ui",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Seitengerüst: Start einer Seite, Sprach- und Theme-Leiste, Karten, Grundstil.",
+  "exports": { ".": "./src/index.js", "./styles.css": "./styles/index.css" },
+  "lernwerkstatt": { "namespace": "ui" },
+  "dependencies": {
+    "@lernwerkstatt/i18n": "*",
+    "@lernwerkstatt/theme-core": "*"
+  }
+}

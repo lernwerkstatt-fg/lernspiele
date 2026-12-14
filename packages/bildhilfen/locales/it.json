@@ -1,0 +1,14 @@
+{
+  "aria_zwanziger": "Campo del venti",
+  "aria_punktefeld": "Campo di punti",
+  "aria_bruch": "Striscia della frazione",
+  "aria_balken": "Modello a barre",
+  "zf_plus": "<span class=\"f-blau\">{a} {a, plural, one {punto blu} other {punti blu}}</span> e <span class=\"f-rot\">{b} {b, plural, one {punto rosso} other {punti rossi}}</span>. Quanti sono in tutto?",
+  "zf_minus": "Hai <span class=\"f-blau\">{a} punti</span>. <span class=\"f-rot\">{b} {b, plural, one {va via} other {vanno via}}</span>. Quanti ne restano?",
+  "holz_plus": "<span class=\"f-blau\">{a}</span> e si aggiungono <span class=\"f-rot\">{b}</span>. Conta prima le decine, poi le unità.",
+  "holz_minus": "Hai <span class=\"f-blau\">{a}</span>. <span class=\"f-rot\">{b} vanno via</span> (barrati). Conta quello che resta.",
+  "strich_text": "Linea dei numeri: calcola a passi. Prima i grandi, poi i piccoli.",
+  "strich_ergaenzen": "Linea dei numeri: vai prima al centinaio successivo. Poi somma i salti.",
+  "aria_holz": "Decine e unità",
+  "aria_strich": "Linea dei numeri"
+}

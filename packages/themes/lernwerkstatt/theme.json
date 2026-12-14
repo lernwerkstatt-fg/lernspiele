@@ -1,0 +1,60 @@
+{
+  "id": "lernwerkstatt",
+  "name": "Standard",
+  "farbschema": "light",
+  "tokens": {
+    "farbe": {
+      "hintergrund": "#fdf8ef",
+      "flaeche": "#ffffff",
+      "text": "#2b2b2b",
+      "text-leise": "#666666",
+      "primaer": "#3a7bd5",
+      "auf-primaer": "#ffffff",
+      "primaer-hell": "#e6effb",
+      "erfolg": "#1e8a3a",
+      "erfolg-hell": "#eaf6ec",
+      "hinweis": "#c2571a",
+      "fehler": "#c2422c",
+      "fehler-hell": "#fff7f2",
+      "warnung": "#e6a23c",
+      "tipp": "#fff3c4",
+      "tipp-rand": "#e6c55a",
+      "tipp-stark": "#ffe58a",
+      "tipp-text": "#6b4e00",
+      "rand": "#bbbbbb",
+      "rand-leise": "#eeeeee",
+      "tabelle-rand": "#999999",
+      "spur": "#e6e1d6",
+      "schatten": "rgba(0, 0, 0, 0.08)",
+      "blase-rand": "transparent"
+    },
+    "bild": {
+      "blau": "#6fa8ec",
+      "rot": "#ef7d6b",
+      "gruen": "#7cc98d",
+      "orange": "#f4a259",
+      "leer": "#ffffff",
+      "weg": "#dfe9f7",
+      "linie": "#555555",
+      "rahmen": "#bbbbbb",
+      "teil": "#999999",
+      "kontur": "#222222",
+      "schrift": "#2b2b2b",
+      "auf-farbe": "#ffffff",
+      "frage": "#c2571a",
+      "minus": "#c2422c",
+      "plus": "#1e7a34",
+      "text-blau": "#2f6db5",
+      "text-rot": "#c2422c",
+      "text-orange": "#c2571a"
+    },
+    "schrift": {
+      "familie": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+    },
+    "form": {
+      "radius": "12px",
+      "radius-gross": "16px",
+      "rand-dick": "3px"
+    }
+  }
+}

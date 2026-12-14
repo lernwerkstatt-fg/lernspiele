@@ -1,0 +1,31 @@
+* { box-sizing: border-box; }
+body {
+  font-family: var(--lw-schrift-familie);
+  background: var(--lw-farbe-hintergrund); color: var(--lw-farbe-text);
+  margin: 0; padding: 2rem 1rem; text-align: center;
+}
+main { max-width: 640px; margin: 0 auto; }
+h1 { font-size: 2rem; margin-bottom: .5rem; }
+main h1 { clear: both; }
+a { color: var(--lw-farbe-primaer); }
+input {
+  font-size: 2rem; width: 8rem; text-align: center; font-family: inherit;
+  padding: .4rem; border: var(--lw-form-rand-dick) solid var(--lw-farbe-rand); border-radius: var(--lw-form-radius);
+  background: var(--lw-farbe-flaeche); color: var(--lw-farbe-text);
+}
+button {
+  font-size: 1.5rem; padding: .5rem 1.4rem; margin: .5rem; font-family: inherit;
+  border: none; border-radius: var(--lw-form-radius);
+  background: var(--lw-farbe-primaer); color: var(--lw-farbe-auf-primaer); cursor: pointer;
+}
+button:disabled { opacity: .5; }
+.unsichtbar { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* Zurück-Knopf oben links */
+.zurueck {
+  display: inline-block; float: left; margin: 0 0 .5rem; padding: .4rem .9rem;
+  font-size: 1.1rem; font-family: inherit; text-decoration: none; cursor: pointer;
+  background: var(--lw-farbe-flaeche); color: var(--lw-farbe-primaer);
+  border: 2px solid var(--lw-farbe-primaer); border-radius: var(--lw-form-radius);
+}
+.zurueck:hover, .zurueck:focus { background: var(--lw-farbe-primaer); color: var(--lw-farbe-auf-primaer); }

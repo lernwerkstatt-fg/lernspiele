@@ -1,0 +1,10 @@
+{
+  "name": "@lernwerkstatt/katalog",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Inhaltsverzeichnis: Fächer, Klassen, Übungen. Startseite und Menüs werden daraus gebaut.",
+  "exports": { ".": "./index.js", "./katalog.json": "./katalog.json" },
+  "lernwerkstatt": { "namespace": "katalog" },
+  "scripts": { "test": "node --test" }
+}

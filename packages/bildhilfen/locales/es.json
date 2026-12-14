@@ -1,0 +1,14 @@
+{
+  "aria_zwanziger": "Campo de veinte",
+  "aria_punktefeld": "Campo de puntos",
+  "aria_bruch": "Tira de fracción",
+  "aria_balken": "Modelo de barras",
+  "zf_plus": "<span class=\"f-blau\">{a} {a, plural, one {punto azul} other {puntos azules}}</span> y <span class=\"f-rot\">{b} {b, plural, one {punto rojo} other {puntos rojos}}</span>. ¿Cuántos hay en total?",
+  "zf_minus": "Tienes <span class=\"f-blau\">{a} puntos</span>. <span class=\"f-rot\">{b} {b, plural, one {se va} other {se van}}</span>. ¿Cuántos quedan?",
+  "holz_plus": "<span class=\"f-blau\">{a}</span> y se añaden <span class=\"f-rot\">{b}</span>. Cuenta primero las barras de diez, luego los cubitos.",
+  "holz_minus": "Tienes <span class=\"f-blau\">{a}</span>. <span class=\"f-rot\">{b} se van</span> (tachados). Cuenta lo que queda.",
+  "strich_text": "Recta de cálculo: calcula por pasos. Primero los grandes, luego los pequeños.",
+  "strich_ergaenzen": "Recta de cálculo: ve primero a la siguiente centena. Luego suma los saltos.",
+  "aria_holz": "Barras de diez y cubitos",
+  "aria_strich": "Recta de cálculo"
+}

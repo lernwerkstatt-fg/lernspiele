@@ -1,0 +1,10 @@
+{
+  "name": "@lernwerkstatt/quiz-engine",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Übungs-Engine: Quiz-Runden, Stufenmenü, Zufall und Antwortvergleich.",
+  "exports": { ".": "./src/index.js", "./styles.css": "./styles/quiz.css" },
+  "dependencies": { "@lernwerkstatt/i18n": "*" },
+  "scripts": { "test": "node --test" }
+}

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Inhaltsverzeichnis der Lernwerkstatt (Fächer → Klassen → Übungen)",
+  "description": "Alle Titel sind Text-Schlüssel aus locales/<sprache>.json, keine fertigen Texte.",
+  "type": "object",
+  "required": ["startseite", "faecher"],
+  "$defs": {
+    "eintrag": {
+      "type": "object",
+      "required": ["id", "titel", "symbol"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "Ordnername in der Adresse" },
+        "titel": { "type": "string", "description": "Text-Schlüssel" },
+        "symbol": { "type": "string" }
+      }
+    }
+  },
+  "properties": {
+    "startseite": {
+      "type": "object",
+      "properties": {
+        "titel": { "type": "string" }, "begruessung": { "type": "string" },
+        "bild": { "type": "string" }, "aufforderung": { "type": "string" }
+      }
+    },
+    "faecher": {
+      "type": "array",
+      "items": {
+        "allOf": [{ "$ref": "#/$defs/eintrag" }],
+        "properties": {
+          "app": { "type": "string", "description": "Paket der App, die die Übungen dieses Fachs baut" },
+          "zurueck": { "type": "string", "description": "Text-Schlüssel für «Zurück zu …»" },
+          "hinweis": { "type": "string", "description": "Text, solange es noch keine Übungen gibt" },
+          "klassen": {
+            "type": "array",
+            "items": {
+              "allOf": [{ "$ref": "#/$defs/eintrag" }],
+              "properties": {
+                "uebungen": {
+                  "type": "array",
+                  "items": {
+                    "allOf": [{ "$ref": "#/$defs/eintrag" }],
+                    "properties": {
+                      "seiten": {
+                        "type": "object",
+                        "description": "Titel weiterer Seiten der Übung (Dateiname ohne .js → Text-Schlüssel), z. B. { \"pruefung\": \"pruefung_titel\" }",
+                        "additionalProperties": { "type": "string" }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
