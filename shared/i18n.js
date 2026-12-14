@@ -78,7 +78,8 @@ function zeigeSprachwahl() {
 
 // Feste Texte im HTML: <span data-t="schluessel"></span> wird ersetzt.
 function uebersetzeSeite() {
-  document.querySelectorAll("[data-t]").forEach((el) => { el.innerHTML = t(el.dataset.t); });
+  // Fehlt ein Schlüssel (z. B. alte texte.js noch im Cache), bleibt der deutsche Text im HTML stehen.
+  document.querySelectorAll("[data-t]").forEach((el) => { if (TEXTE[el.dataset.t]) el.innerHTML = t(el.dataset.t); });
   const titel = document.querySelector("title[data-t]");
   if (titel) document.title = t(titel.dataset.t);
 }
