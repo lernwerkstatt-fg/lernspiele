@@ -62,6 +62,8 @@ const TEXTE = {
 
   // ---------- Fächer und Klassen (Startseite, Fachseite, Klassenseiten) ----------
   mathematik: { de: "Mathematik", it: "Matematica", es: "Matemáticas", sq: "Matematikë", sr: "Matematika", tr: "Matematik" },
+  deutsch: { de: "Deutsch", it: "Tedesco", es: "Alemán", sq: "Gjermanisht", sr: "Nemački", tr: "Almanca" },
+  bald_uebungen: { de: "Hier entstehen bald neue Übungen. Schau später wieder vorbei!", it: "Presto qui ci saranno nuovi esercizi. Torna più tardi!", es: "Pronto habrá nuevos ejercicios aquí. ¡Vuelve más tarde!", sq: "Së shpejti këtu do të ketë ushtrime të reja. Kthehu më vonë!", sr: "Uskoro ovde stižu nove vežbe. Svrati ponovo kasnije!", tr: "Yakında burada yeni alıştırmalar olacak. Daha sonra tekrar uğra!" },
   waehle_fach: { de: "Wähle ein Fach.", it: "Scegli una materia.", es: "Elige una asignatura.", sq: "Zgjidh një lëndë.", sr: "Izaberi predmet.", tr: "Bir ders seç." },
   waehle_klasse: { de: "Wähle deine Klasse.", it: "Scegli la tua classe.", es: "Elige tu curso.", sq: "Zgjidh klasën tënde.", sr: "Izaberi svoj razred.", tr: "Sınıfını seç." },
   zur_startseite: { de: "Zurück zur Startseite", it: "Torna alla pagina iniziale", es: "Volver a la página de inicio", sq: "Kthehu te faqja kryesore", sr: "Nazad na početnu stranu", tr: "Ana sayfaya dön" },
@@ -626,6 +628,8 @@ const BOSNISCH = {
   neue_pruefung: "Novi test",
   zur_uebersicht_kurz: "Na pregled",
   mathematik: "Matematika",
+  deutsch: "Njemački",
+  bald_uebungen: "Uskoro ovdje stižu nove vježbe. Svrati ponovo kasnije!",
   waehle_fach: "Izaberi predmet.",
   waehle_klasse: "Izaberi svoj razred.",
   zur_startseite: "Nazad na početnu stranicu",

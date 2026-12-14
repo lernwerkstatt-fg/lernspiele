@@ -101,3 +101,12 @@ main h1 { clear: both; }
 .karte.fach { background: #e6effb; border: 3px solid #3a7bd5; }
 .karte:hover, .karte:focus { outline: 3px solid #3a7bd5; }
 .karte strong { hyphens: auto; overflow-wrap: break-word; }
+
+/* Fach ohne Übungen: Hinweis «Work in Progress» */
+.baustelle {
+  margin: 1.5rem auto; padding: 1.6rem 1.2rem; max-width: 460px;
+  background: #fff3c4; border: 3px dashed #e6c55a; border-radius: 16px; font-size: 1.25rem;
+}
+.baustelle .symbol { display: block; font-size: 3.5rem; line-height: 1; margin-bottom: .5rem; }
+.baustelle strong { display: block; font-size: 1.8rem; color: #6b4e00; }
+.baustelle p { margin: .6rem 0 0; line-height: 1.45; }

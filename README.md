@@ -11,6 +11,7 @@ Die Seite ist in drei Stufen gegliedert: **Startseite (Fach wählen) → Fach (K
 |---|---|
 | `index.html` | Startseite mit Titelbild, Begrüssung und den Fächern (bisher Mathematik) |
 | `mathematik/index.html` | Klassenwahl für Mathematik |
+| `deutsch/index.html` | Fach Deutsch, vorerst nur Hinweis «Work in Progress» |
 | `mathematik/klasse-2/` | Übungen 2. Klasse (Rechnen bis 20), `index.html` = Übersicht der Klasse |
 | `mathematik/klasse-4/` | Übungen 4. Klasse (Einmaleins) |
 | `mathematik/klasse-6/` | Übungen 6. Klasse (Einmaleins-Training, Brüche kürzen, Proportionalität) |
