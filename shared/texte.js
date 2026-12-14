@@ -429,7 +429,43 @@ const TEXTE = {
   drucken: { de: "🖨️ Auswertung drucken", it: "🖨️ Stampa la valutazione", es: "🖨️ Imprimir la evaluación", sq: "🖨️ Printo vlerësimin", sr: "🖨️ Odštampaj procenu", tr: "🖨️ Değerlendirmeyi yazdır" },
   neue_pruefung: { de: "Neue Prüfung", it: "Nuova verifica", es: "Nuevo examen", sq: "Test i ri", sr: "Novi test", tr: "Yeni sınav" },
   zur_uebersicht_kurz: { de: "Zur Übersicht", it: "Alla panoramica", es: "Al inicio", sq: "Te përmbledhja", sr: "Na pregled", tr: "Ana sayfa" },
-  nichts_gespeichert: { de: "Deine Antworten werden nirgends gespeichert. Wenn du die Seite schliesst, ist alles weg.", it: "Le tue risposte non vengono salvate da nessuna parte. Se chiudi la pagina, tutto sparisce.", es: "Tus respuestas no se guardan en ningún sitio. Si cierras la página, todo se borra.", sq: "Përgjigjet e tua nuk ruhen askund. Kur e mbyll faqen, gjithçka fshihet.", sr: "Tvoji odgovori se nigde ne čuvaju. Kad zatvoriš stranicu, sve nestaje.", tr: "Cevapların hiçbir yere kaydedilmez. Sayfayı kapatınca hepsi silinir." }
+  nichts_gespeichert: { de: "Deine Antworten werden nirgends gespeichert. Wenn du die Seite schliesst, ist alles weg.", it: "Le tue risposte non vengono salvate da nessuna parte. Se chiudi la pagina, tutto sparisce.", es: "Tus respuestas no se guardan en ningún sitio. Si cierras la página, todo se borra.", sq: "Përgjigjet e tua nuk ruhen askund. Kur e mbyll faqen, gjithçka fshihet.", sr: "Tvoji odgovori se nigde ne čuvaju. Kad zatvoriš stranicu, sve nestaje.", tr: "Cevapların hiçbir yere kaydedilmez. Sayfayı kapatınca hepsi silinir." },
+
+  // ---------- Addieren und Subtrahieren (4. Klasse) ----------
+  addsub: { de: "Addieren und Subtrahieren", it: "Addizione e sottrazione", es: "Sumar y restar", sq: "Mbledhja dhe zbritja", sr: "Sabiranje i oduzimanje", tr: "Toplama ve çıkarma" },
+  as_so_gehts: {
+    de: "<b>So geht's:</b> Die kleine Aufgabe hilft bei der grossen.",
+    it: "<b>Ecco come funziona:</b> il calcolo piccolo aiuta con quello grande.",
+    es: "<b>Así funciona:</b> la cuenta pequeña te ayuda con la grande.",
+    sq: "<b>Si funksionon:</b> detyra e vogël të ndihmon me të madhen.",
+    sr: "<b>Ovako ide:</b> mali zadatak pomaže kod velikog.",
+    tr: "<b>Nasıl yapılır:</b> Küçük işlem büyük işleme yardım eder."
+  },
+  as1_info: { de: "Rechnen bis 100 mit Zehnerstangen und Einerwürfeln", it: "Calcolare fino a 100 con decine e unità", es: "Calcular hasta 100 con barras de diez y cubitos", sq: "Llogarit deri në 100 me shufra dhjetëshe dhe kubikë njëshe", sr: "Računaj do 100 sa štapićima desetica i kockicama jedinica", tr: "Onluk çubuklar ve birlik küplerle 100'e kadar hesapla" },
+  as2_info: { de: "Kleine Aufgabe, grosse Aufgabe: 5 + 7 → 50 + 70 → 500 + 700", it: "Calcolo piccolo, calcolo grande: 5 + 7 → 50 + 70 → 500 + 700", es: "Cuenta pequeña, cuenta grande: 5 + 7 → 50 + 70 → 500 + 700", sq: "Detyrë e vogël, detyrë e madhe: 5 + 7 → 50 + 70 → 500 + 700", sr: "Mali zadatak, veliki zadatak: 5 + 7 → 50 + 70 → 500 + 700", tr: "Küçük işlem, büyük işlem: 5 + 7 → 50 + 70 → 500 + 700" },
+  as3_info: { de: "Mit dem Rechenstrich bis 10 000, Ergänzen bis 1000", it: "Con la linea dei numeri fino a 10 000, completare fino a 1000", es: "Con la recta de cálculo hasta 10 000, completar hasta 1000", sq: "Me vijën e llogaritjes deri në 10 000, plotëso deri në 1000", sr: "Sa računskom crtom do 10 000, dopuni do 1000", tr: "Hesap çizgisiyle 10 000'e kadar, 1000'e tamamla" },
+  kleine_aufgabe: { de: "Kleine Aufgabe: {k}", it: "Calcolo piccolo: {k}", es: "Cuenta pequeña: {k}", sq: "Detyra e vogël: {k}", sr: "Mali zadatak: {k}", tr: "Küçük işlem: {k}" },
+  kleine_hilft: { de: "Schau die Reihe an. Es kommt immer eine Null dazu.", it: "Guarda la serie. Si aggiunge sempre uno zero.", es: "Mira la serie. Siempre se añade un cero.", sq: "Shiko radhën. Gjithmonë shtohet një zero.", sr: "Pogledaj niz. Uvek se dodaje jedna nula.", tr: "Sıraya bak. Her seferinde bir sıfır eklenir." },
+  holz_plus: {
+    de: ({ a, b }) => `<span class="f-blau">${a}</span> und <span class="f-rot">${b}</span> kommen dazu. Zähle zuerst die Zehnerstangen, dann die Einerwürfel.`,
+    it: ({ a, b }) => `<span class="f-blau">${a}</span> e si aggiungono <span class="f-rot">${b}</span>. Conta prima le decine, poi le unità.`,
+    es: ({ a, b }) => `<span class="f-blau">${a}</span> y se añaden <span class="f-rot">${b}</span>. Cuenta primero las barras de diez, luego los cubitos.`,
+    sq: ({ a, b }) => `<span class="f-blau">${a}</span> dhe shtohen <span class="f-rot">${b}</span>. Numëro së pari shufrat dhjetëshe, pastaj kubikët.`,
+    sr: ({ a, b }) => `<span class="f-blau">${a}</span> i dodaje se <span class="f-rot">${b}</span>. Prvo broji desetice, onda jedinice.`,
+    tr: ({ a, b }) => `<span class="f-blau">${a}</span> ve <span class="f-rot">${b}</span> ekleniyor. Önce onluk çubukları, sonra birlik küpleri say.`
+  },
+  holz_minus: {
+    de: ({ a, b }) => `Du hast <span class="f-blau">${a}</span>. <span class="f-rot">${b} sind weg</span> (durchgestrichen). Zähle, was bleibt.`,
+    it: ({ a, b }) => `Hai <span class="f-blau">${a}</span>. <span class="f-rot">${b} vanno via</span> (barrati). Conta quello che resta.`,
+    es: ({ a, b }) => `Tienes <span class="f-blau">${a}</span>. <span class="f-rot">${b} se van</span> (tachados). Cuenta lo que queda.`,
+    sq: ({ a, b }) => `Ke <span class="f-blau">${a}</span>. <span class="f-rot">${b} hiqen</span> (të vizuara). Numëro çfarë mbetet.`,
+    sr: ({ a, b }) => `Imaš <span class="f-blau">${a}</span>. <span class="f-rot">Uklanjamo ${b}</span> (precrtano). Izbroj šta ostaje.`,
+    tr: ({ a, b }) => `<span class="f-blau">${a}</span> var. <span class="f-rot">${b} gidiyor</span> (üstü çizili). Kalanları say.`
+  },
+  strich_text: { de: "Rechenstrich: Rechne in Schritten. Zuerst die grossen, dann die kleinen.", it: "Linea dei numeri: calcola a passi. Prima i grandi, poi i piccoli.", es: "Recta de cálculo: calcula por pasos. Primero los grandes, luego los pequeños.", sq: "Vija e llogaritjes: llogarit me hapa. Së pari të mëdhenjtë, pastaj të vegjlit.", sr: "Računska crta: računaj u koracima. Prvo velike, onda male.", tr: "Hesap çizgisi: Adım adım hesapla. Önce büyükleri, sonra küçükleri." },
+  strich_ergaenzen: { de: "Rechenstrich: Gehe zuerst zum nächsten Hunderter. Zähle dann die Sprünge zusammen.", it: "Linea dei numeri: vai prima al centinaio successivo. Poi somma i salti.", es: "Recta de cálculo: ve primero a la siguiente centena. Luego suma los saltos.", sq: "Vija e llogaritjes: shko së pari te qindëshja tjetër. Pastaj mblidh kërcimet.", sr: "Računska crta: prvo idi do sledeće stotine. Onda saberi skokove.", tr: "Hesap çizgisi: Önce bir sonraki yüzlüğe git. Sonra atlamaları topla." },
+  aria_holz: { de: "Zehnerstangen und Einerwürfel", it: "Decine e unità", es: "Barras de diez y cubitos", sq: "Shufra dhjetëshe dhe kubikë", sr: "Desetice i jedinice", tr: "Onluk çubuklar ve birlik küpler" },
+  aria_strich: { de: "Rechenstrich", it: "Linea dei numeri", es: "Recta de cálculo", sq: "Vija e llogaritjes", sr: "Računska crta", tr: "Hesap çizgisi" }
 };
 
 // ---------- Bosnisch (lateinisch, ijekavisch) ----------
@@ -635,5 +671,18 @@ const BOSNISCH = {
   zur_startseite: "Nazad na početnu stranicu",
   zu_mathematik: "Nazad na matematiku",
   nichts_gespeichert: "Tvoji odgovori se nigdje ne čuvaju. Kad zatvoriš stranicu, sve nestaje.",
+  addsub: "Sabiranje i oduzimanje",
+  as_so_gehts: "<b>Ovako ide:</b> mali zadatak pomaže kod velikog.",
+  as1_info: "Računaj do 100 sa štapićima desetica i kockicama jedinica",
+  as2_info: "Mali zadatak, veliki zadatak: 5 + 7 → 50 + 70 → 500 + 700",
+  as3_info: "Sa računskom crtom do 10 000, dopuni do 1000",
+  kleine_aufgabe: "Mali zadatak: {k}",
+  kleine_hilft: "Pogledaj niz. Uvijek se dodaje jedna nula.",
+  holz_plus: ({ a, b }) => `<span class="f-blau">${a}</span> i dodaje se <span class="f-rot">${b}</span>. Prvo broji desetice, onda jedinice.`,
+  holz_minus: ({ a, b }) => `Imaš <span class="f-blau">${a}</span>. <span class="f-rot">Uklanjamo ${b}</span> (precrtano). Izbroj šta ostaje.`,
+  strich_text: "Računska crta: računaj u koracima. Prvo velike, onda male.",
+  strich_ergaenzen: "Računska crta: prvo idi do sljedeće stotine. Onda saberi skokove.",
+  aria_holz: "Desetice i jedinice",
+  aria_strich: "Računska crta"
 };
 for (const k in BOSNISCH) TEXTE[k].bs = BOSNISCH[k];
