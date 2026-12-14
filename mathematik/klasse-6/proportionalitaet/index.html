@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-t="proportionalitaet">Proportionalität</title>
+  <link rel="stylesheet" href="../../../shared/style.css?v=20261214d">
+</head>
+<body>
+  <main id="app"></main>
+  <script src="../../../shared/texte.js?v=20261214d"></script>
+  <script src="../../../shared/i18n.js?v=20261214d"></script>
+  <script src="../../../shared/quiz.js?v=20261214d"></script>
+  <script src="../../../shared/bilder.js?v=20261214d"></script>
+  <script src="aufgaben.js"></script>
+  <script>
+    // Übung Proportionalität: Stufenwahl. Die Aufgaben stehen in aufgaben.js.
+    const stufen = [
+      { name: t("ps1_name"), info: t("ps1_info"),
+        typen: [plusSchritt, verdoppeln, halbDoppelt] },
+      { name: t("ps2_name"), info: t("ps2_info"),
+        typen: [aufEins, ueberEins, plusRegel, proportionalOderNicht] },
+      { name: t("ps3_name"), info: t("ps3_info"),
+        typen: [zug, tank, werIstSchneller, knobelstern] }
+    ];
+
+    function zeigeMenue() {
+      const app = document.getElementById("app");
+      app.innerHTML = `
+        <h1>${t("proportionalitaet")} 🚲</h1>
+        <div class="kontext">
+          <p>${t("so_gehts")}</p>
+          ${tabelle(velo, [1, 2, 3, 4], [10, 20, 30, 40])}
+          <p>${t("regeln")}</p>
+        </div>
+        <p>${t("prop_menue")}</p>
+        <div class="karten">
+          ${stufen.map((s, i) => `
+            <button class="karte stufe" data-i="${i}">
+              <strong>${s.name}</strong>${s.info}
+            </button>`).join("")}
+        </div>
+        <a class="karte pruefung-karte" href="pruefung.html">
+          <strong>📝 ${t("pruefung")}</strong>${t("pruefung_karte")}
+        </a>
+        <p><a href="../index.html">${t("zur_uebersicht")}</a></p>`;
+      app.querySelectorAll(".stufe").forEach((btn) =>
+        btn.addEventListener("click", () => starteStufe(btn.dataset.i)));
+    }
+
+    function starteStufe(i) {
+      const s = stufen[i];
+      startQuiz({ titel: s.name, runden: 8, neueAufgabe: mischer(s.typen), zurueck: zeigeMenue });
+    }
+
+    // Aus der Prüfungs-Auswertung kommt man mit ?stufe=1, 2 oder 3 direkt in die passende Stufe.
+    const gewuenscht = Number(new URLSearchParams(location.search).get("stufe"));
+    if (gewuenscht >= 1 && gewuenscht <= stufen.length) starteStufe(gewuenscht - 1);
+    else zeigeMenue();
+  </script>
+  <style>
+    .stufe { margin: 0; text-align: center; cursor: pointer; font-family: inherit; }
+    .stufe:hover, .stufe:focus { outline: 3px solid #3a7bd5; }
+    .pruefung-karte { margin: 1rem 0; background: #eaf6ec; border: 3px solid #1e8a3a; }
+    .pruefung-karte:hover, .pruefung-karte:focus { outline: 3px solid #1e8a3a; }
+  </style>
+<!-- Besucherzähler: GoatCounter (ohne Cookies, keine Personendaten) -->
+<script data-goatcounter="https://lernwerkstatt-fg.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

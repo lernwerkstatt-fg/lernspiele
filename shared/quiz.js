@@ -26,7 +26,7 @@ function startQuiz({ titel, runden = 10, neueAufgabe, zurueck }) {
   function zurueckKnopf() {
     return zurueck
       ? `<button type="button" class="zurueck" id="zurueck">← ${t("zu_den_stufen")}</button>`
-      : `<a class="zurueck" href="../../index.html">← ${t("zur_uebersicht")}</a>`;
+      : `<a class="zurueck" href="../index.html">← ${t("zur_uebersicht")}</a>`;
   }
   function verbindeZurueck() {
     const k = document.getElementById("zurueck");
@@ -115,7 +115,7 @@ function startQuiz({ titel, runden = 10, neueAufgabe, zurueck }) {
       <p class="frage">${t("x_von_y_richtig", { p: punkte, n: runden })}</p>
       <button onclick="location.reload()">${t("nochmal_spielen")}</button>
       ${zurueck ? `<button type="button" id="zurueck">${t("andere_stufe")}</button>` : ""}
-      <p><a href="../../index.html">${t("zur_uebersicht")}</a></p>`;
+      <p><a href="../index.html">${t("zur_uebersicht")}</a></p>`;
     verbindeZurueck();
   }
 

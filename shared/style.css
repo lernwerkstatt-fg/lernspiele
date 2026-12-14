@@ -95,3 +95,9 @@ main h1 { clear: both; }
   .kopf-text h1 { font-size: 1.3rem; }
   .begruessung { font-size: 1.05rem; padding: .6rem .8rem; }
 }
+
+/* Fach- und Übungskarten mit grossem Symbol */
+.karte .symbol { display: block; font-size: 2.6rem; line-height: 1; margin-bottom: .4rem; }
+.karte.fach { background: #e6effb; border: 3px solid #3a7bd5; }
+.karte:hover, .karte:focus { outline: 3px solid #3a7bd5; }
+.karte strong { hyphens: auto; overflow-wrap: break-word; }

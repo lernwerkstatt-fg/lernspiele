@@ -2,37 +2,10 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-t="brueche">Brüche kürzen</title>
-  <link rel="stylesheet" href="../../shared/style.css?v=20261214c">
+  <title>Weiterleitung</title>
+  <!-- Alte Adresse: die Übung liegt jetzt unter mathematik/. Diese Seite leitet weiter. -->
+  <meta http-equiv="refresh" content="0; url=../../mathematik/klasse-6/brueche-kuerzen/index.html">
+  <script>location.replace("../../mathematik/klasse-6/brueche-kuerzen/index.html" + location.search + location.hash);</script>
 </head>
-<body>
-  <main id="app"></main>
-  <script src="../../shared/texte.js?v=20261214c"></script>
-  <script src="../../shared/i18n.js?v=20261214c"></script>
-  <script src="../../shared/quiz.js?v=20261214c"></script>
-  <script src="../../shared/bilder.js?v=20261214c"></script>
-  <script>
-    // Bruch vollständig kürzen, Antwort als z.B. 3/4
-    const ggt = (a, b) => (b ? ggt(b, a % b) : a);
-    startQuiz({
-      titel: t("brueche"),
-      neueAufgabe() {
-        let z, n;
-        do { z = zufall(1, 9); n = zufall(z + 1, 12); } while (ggt(z, n) !== 1);
-        const f = zufall(2, 6);
-        return {
-          frage: t("kuerzen_frage", { b: `${z * f}/${n * f}` }), antwort: `${z}/${n}`,
-          // Bildhilfe: Streifen mit ${n * f} Teilen, dicke Striche fassen je f Teile zusammen
-          hilfe: bruchstreifen(z * f, n * f) +
-            `<p class="bild-text">${t("bruch_gefaerbt", { z: z * f, n: n * f, f })}</p>` +
-            bruchstreifen(z * f, n * f, f) +
-            `<p class="bild-text">${t("bruch_zaehle")}</p>`
-        };
-      }
-    });
-  </script>
-<!-- Besucherzähler: GoatCounter (ohne Cookies, keine Personendaten) -->
-<script data-goatcounter="https://lernwerkstatt-fg.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-</body>
+<body><p><a href="../../mathematik/klasse-6/brueche-kuerzen/index.html">Weiter zur Übung</a></p></body>
 </html>
