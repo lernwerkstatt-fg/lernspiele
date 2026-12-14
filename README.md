@@ -22,12 +22,12 @@ Läuft ohne Installation: `index.html` im Browser öffnen oder über GitHub Page
 
 ## Sprachen
 
-Alle Seiten gibt es auf Deutsch, Italienisch, Spanisch, Albanisch, Serbisch (kyrillisch) und Türkisch.
+Alle Seiten gibt es auf Deutsch, Italienisch, Spanisch, Albanisch, Serbisch (kyrillisch), Bosnisch und Türkisch.
 Die Auswahl 🌐 steht oben rechts auf jeder Seite. Der Browser merkt sich die Wahl (nur der Sprachcode, keine Personendaten).
 
 - Alle Texte stehen in `shared/texte.js`, pro Text alle Sprachen nebeneinander. Korrekturen einfach dort ändern.
 - Serbisch ist in `texte.js` lateinisch erfasst und wird auf der Seite automatisch kyrillisch angezeigt.
-- Link mit fester Sprache, z. B. für einen Elternbrief: `…/lernspiele/?sprache=tr` (`de`, `it`, `es`, `sq`, `sr`, `tr`).
+- Link mit fester Sprache, z. B. für einen Elternbrief: `…/lernspiele/?sprache=tr` (`de`, `it`, `es`, `sq`, `sr`, `bs`, `tr`).
 - Die Übersetzungen sind maschinell erstellt und sollten von Muttersprachigen gegengelesen werden.
 
 ## Datenschutz

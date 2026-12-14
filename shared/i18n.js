@@ -5,9 +5,9 @@
 // Link mit fester Sprache, z. B. für einen Elternbrief: index.html?sprache=tr
 
 const SPRACHEN = {
-  de: "Deutsch", it: "Italiano", es: "Español", sq: "Shqip", sr: "Српски", tr: "Türkçe"
+  de: "Deutsch", it: "Italiano", es: "Español", sq: "Shqip", sr: "Српски", bs: "Bosanski", tr: "Türkçe"
 };
-const LOCALE = { de: "de-CH", it: "it-CH", es: "es-ES", sq: "sq-AL", sr: "sr-Cyrl-RS", tr: "tr-TR" };
+const LOCALE = { de: "de-CH", it: "it-CH", es: "es-ES", sq: "sq-AL", sr: "sr-Cyrl-RS", bs: "bs-Latn-BA", tr: "tr-TR" };
 const SPRACH_SCHLUESSEL = "lernspiele-sprache";
 
 const SPRACHE = (() => {
